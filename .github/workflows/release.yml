@@ -1,0 +1,189 @@
+# Makes a release. Started by hand only, and a dry run unless told otherwise.
+#
+# What can start this workflow: a person pressing "Run workflow". Nothing else: there is no push,
+# tag, schedule or pull-request trigger, so nothing can publish by accident.
+#
+# Two jobs:
+#   rehearse   always runs. Builds the image for amd64 and arm64, the dependency inventories
+#              and the checksums, and keeps them as a workflow artifact. Publishes nothing and
+#              has read-only access.
+#   publish    runs only when "dry_run" is unticked, and only after a maintainer approves it in
+#              the protected environment "release". It refuses to run if that environment has no
+#              required reviewers. It pushes the image, signs it and attaches the build record.
+#
+# Nothing about where the image goes is written in this file. Set these on the "release"
+# environment (Settings > Environments > release), not on the repository:
+#   variables  FOCUS_REGISTRY        registry host, for example the one your organisation uses
+#              FOCUS_IMAGE           full image name without a tag (registry/owner/name)
+#              FOCUS_REGISTRY_USER   account that may push
+#              FOCUS_LICENSES        SPDX expression of the project's licence (default Apache-2.0)
+#   secret     FOCUS_REGISTRY_TOKEN  token for that account, with push access to that one image
+# and give the environment "Required reviewers".
+#
+# This workflow does not create the git tag or the release page: a maintainer does that by hand
+# after checking the result, and attaches the files from the "release-<version>" artifact.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release. Must be the version in package.json."
+        required: true
+        type: string
+      dry_run:
+        description: "Dry run: build and check everything, publish nothing."
+        required: true
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    name: Build and check (publishes nothing)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - name: The version asked for is the version in package.json
+        id: version
+        env:
+          ASKED: ${{ inputs.version }}
+        run: |
+          have="$(node -p "require('./package.json').version")"
+          if [ "$ASKED" != "$have" ]; then
+            echo "::error::Asked for $ASKED but package.json says $have."
+            exit 1
+          fi
+          echo "version=$have" >>"$GITHUB_OUTPUT"
+      - run: npm ci --no-audit --no-fund
+      - name: Format, lint, types and unit tests
+        run: npm run check
+      - name: No high or critical advisory against shipped dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - run: npm run build
+      - name: Generated notices are up to date
+        run: npm run legal:check
+      - name: Privacy scan
+        run: npm run privacy
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Image for both platforms, inventories and checksums
+        env:
+          FOCUS_SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
+          FOCUS_LICENSES: ${{ vars.FOCUS_LICENSES || 'Apache-2.0' }}
+        run: scripts/release/rehearse.sh "release-out"
+      - name: Keep the result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ steps.version.outputs.version }}
+          path: release-out/
+          retention-days: 30
+          if-no-files-found: error
+
+  publish:
+    name: Publish (needs approval)
+    needs: rehearse
+    # Both must hold: the person unticked "dry run", and a reviewer approves the environment.
+    if: ${{ inputs.dry_run == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: release
+    permissions:
+      contents: read
+      # To read this environment's protection rules (the first step).
+      actions: read
+      # To sign the image and the build record without a stored key (short-lived identity).
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.rehearse.outputs.version }}
+      REGISTRY: ${{ vars.FOCUS_REGISTRY }}
+      IMAGE: ${{ vars.FOCUS_IMAGE }}
+    steps:
+      - name: Refuse to publish from an environment nobody has to approve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          reviewers="$(gh api "repos/$REPO/environments/release" --jq '[.protection_rules[]? | select(.type == "required_reviewers")] | length')"
+          if [ "${reviewers:-0}" -lt 1 ]; then
+            echo "::error::The environment \"release\" has no required reviewers. Add them before publishing."
+            exit 1
+          fi
+      - name: Refuse to publish without a destination, or from anything but the default branch
+        env:
+          REF: ${{ github.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REGISTRY_USER: ${{ vars.FOCUS_REGISTRY_USER }}
+        run: |
+          if [ -z "$REGISTRY" ] || [ -z "$IMAGE" ] || [ -z "$REGISTRY_USER" ]; then
+            echo "::error::Set FOCUS_REGISTRY, FOCUS_IMAGE and FOCUS_REGISTRY_USER on the \"release\" environment."
+            exit 1
+          fi
+          if [ "$REF" != "refs/heads/$DEFAULT_BRANCH" ]; then
+            echo "::error::Releases are made from $DEFAULT_BRANCH, not $REF."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Sign in to the registry
+        env:
+          REGISTRY_USER: ${{ vars.FOCUS_REGISTRY_USER }}
+          REGISTRY_TOKEN: ${{ secrets.FOCUS_REGISTRY_TOKEN }}
+        run: printf '%s' "$REGISTRY_TOKEN" | docker login "$REGISTRY" --username "$REGISTRY_USER" --password-stdin
+      - name: Refuse to replace a version that is already published
+        run: |
+          if docker buildx imagetools inspect "$IMAGE:$VERSION" >/dev/null 2>&1; then
+            echo "::error::$IMAGE:$VERSION already exists. Versions are never overwritten."
+            exit 1
+          fi
+      - name: Build for both platforms and push, with inventory and build record
+        id: push
+        env:
+          FOCUS_SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
+          FOCUS_LICENSES: ${{ vars.FOCUS_LICENSES || 'Apache-2.0' }}
+          REVISION: ${{ github.sha }}
+        run: |
+          docker buildx build --platform linux/amd64,linux/arm64 \
+            --build-arg "FOCUS_VERSION=$VERSION" --build-arg "FOCUS_REVISION=$REVISION" \
+            --build-arg "FOCUS_CREATED=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --build-arg "FOCUS_SOURCE_URL=$FOCUS_SOURCE_URL" --build-arg "FOCUS_LICENSES=$FOCUS_LICENSES" \
+            --sbom=true --provenance=mode=max \
+            --tag "$IMAGE:$VERSION" --push --metadata-file metadata.json .
+          digest="$(jq -r '."containerimage.digest"' metadata.json)"
+          case "$digest" in sha256:*) ;; *) echo "::error::The push reported no digest."; exit 1 ;; esac
+          echo "digest=$digest" >>"$GITHUB_OUTPUT"
+          echo "Pushed $IMAGE:$VERSION@$digest" >>"$GITHUB_STEP_SUMMARY"
+      - name: Sign the image (keyless, recorded in the public transparency log)
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: cosign sign --yes "$IMAGE@$DIGEST"
+      - name: Attach the signed build record
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ vars.FOCUS_IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+      - name: Sign out
+        if: always()
+        run: docker logout "$REGISTRY" || true

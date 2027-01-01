@@ -1,0 +1,99 @@
+# FOCUS Home over https, behind a reverse proxy (Caddy) in the same Compose project.
+#
+#   cp deploy/Caddyfile.example deploy/Caddyfile        # then put your own name in it
+#   FOCUS_PUBLIC_ORIGIN=https://focus.home.example \
+#     docker compose -f deploy/compose.reverse-proxy.yml up -d --build
+#   docker exec focus-home focus-admin setup-token
+#   open https://focus.home.example
+#
+# "focus.home.example" is a placeholder. Use the name your devices use for this machine, in the
+# Caddyfile and in FOCUS_PUBLIC_ORIGIN (scheme and name, no path; add ":port" if it is not 443).
+# Already have a reverse proxy? Keep only the focus-home service, put it on your proxy's network,
+# and set FOCUS_TRUSTED_PROXIES to your proxy's address.
+services:
+  focus-home:
+    build:
+      context: ..
+      args:
+        FOCUS_LOGO_PACK: ${FOCUS_LOGO_PACK:-cleared}
+    image: focus-home:local
+    container_name: focus-home
+    restart: unless-stopped
+    # No "ports": only the proxy can reach FOCUS Home.
+    expose:
+      - "8090"
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      # Only this address may hand FOCUS Home the visitor's real address, the name they typed and
+      # the fact that they used https (the X-Forwarded-* headers). It is the proxy's fixed address
+      # below. Without it, FOCUS Home sees plain http from the proxy and refuses every sign-in.
+      FOCUS_TRUSTED_PROXIES: 192.168.237.2
+      # The address people type. Requests that change something must come from a page at this
+      # address (or at the name the proxy passes on); anything else is refused.
+      FOCUS_TRUSTED_ORIGINS: ${FOCUS_PUBLIC_ORIGIN:?Set FOCUS_PUBLIC_ORIGIN to the https address people will type, for example https://focus.home.example}
+      # FOCUS_INSECURE_LOCAL is deliberately not set: sign-in needs https here.
+    volumes:
+      - focus-data:/data
+    networks:
+      proxy:
+        ipv4_address: 192.168.237.3
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "node", "/app/healthcheck.mjs"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  proxy:
+    # Caddy 2, pinned. To refresh: docker buildx imagetools inspect caddy:2-alpine
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    depends_on:
+      focus-home:
+        condition: service_healthy
+    ports:
+      - "${FOCUS_HTTPS_PUBLISH:-443}:443"
+      - "${FOCUS_HTTP_PUBLISH:-80}:80"
+    volumes:
+      - ${FOCUS_CADDYFILE:-./Caddyfile}:/etc/caddy/Caddyfile:ro
+      # Certificates and Caddy's own state. Keep this volume: it holds the certificate keys.
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      proxy:
+        ipv4_address: 192.168.237.2
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      # Listening on ports 80 and 443 is the one privilege the proxy needs.
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  proxy:
+    ipam:
+      config:
+        # A small private network for these two containers, so the proxy has a fixed address to
+        # trust. If your home network already uses 192.168.237.x, change it here and in the three
+        # addresses above.
+        - subnet: 192.168.237.0/24
+
+volumes:
+  focus-data:
+  caddy-data:
+  caddy-config:

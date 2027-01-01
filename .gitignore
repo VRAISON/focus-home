@@ -1,0 +1,45 @@
+node_modules
+dist
+data
+*.log
+.DS_Store
+
+# Built output and tool caches
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Test artefacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Databases, backups and environment files never belong in the repository.
+# A synthetic fixture that must be kept needs an explicit "!path" line below this block.
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+*.dump
+backups/
+.env
+.env.*
+!.env.example
+# Kept on purpose: the synthetic database of the prior version used by the upgrade tests.
+!tests/fixtures/**/*.db
+!tests/fixtures/**/*.db-wal
+!tests/fixtures/**/*.db-shm
+
+# Private release working files
+.release/private-terms.txt
+.release/out/
+
+# Screenshot evidence stays on disk, not in git
+e2e/screenshots/**/*.png
+
+# Your own copy of deploy/Caddyfile.example
+deploy/Caddyfile

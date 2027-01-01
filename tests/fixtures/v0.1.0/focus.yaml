@@ -1,0 +1,657 @@
+version: 1
+default: home
+profiles:
+  - id: demo
+    name: Demo
+    settings:
+      ownerName: ""
+      theme: graphite
+      mode: dark
+      accent: ""
+      background:
+        image: ""
+        blur: 24
+        dim: 55
+      displayMode: standard
+      cardSize: medium
+      density: comfortable
+      clock:
+        hour12: true
+        seconds: false
+        dateStyle: long
+      motion: auto
+      weather:
+        enabled: false
+        label: ""
+        unit: F
+      search:
+        web: true
+        engine: duckduckgo
+        customUrl: ""
+      launch: new
+      showFavorites: true
+      showInfrastructure: true
+      infrastructureCollapsed: false
+      demo: true
+    categories:
+      - id: network
+        name: Network & Infrastructure
+        icon: lucide:network
+        collapsed: false
+      - id: compute
+        name: Compute & Servers
+        icon: lucide:server
+        collapsed: false
+      - id: ai
+        name: AI & Machine Learning
+        icon: lucide:sparkles
+        collapsed: false
+      - id: dev
+        name: Development
+        icon: lucide:code
+        collapsed: false
+      - id: storage
+        name: Storage & Files
+        icon: lucide:hard-drive
+        collapsed: false
+      - id: media
+        name: Media & Creative
+        icon: lucide:clapperboard
+        collapsed: false
+      - id: security
+        name: Security
+        icon: lucide:shield
+        collapsed: false
+      - id: projects
+        name: My Projects
+        icon: lucide:rocket
+        collapsed: false
+      - id: external
+        name: External Services
+        icon: lucide:globe
+        collapsed: false
+    apps:
+      - id: demo-1
+        name: UniFi Network
+        url: https://unifi.home.example
+        categoryId: network
+        description: Switches, access points and clients
+        icon: di:unifi
+        tags:
+          - wifi
+          - lan
+        favorite: true
+        demo: true
+      - id: demo-2
+        name: UDM Pro
+        url: https://gateway.home.example
+        categoryId: network
+        description: Gateway and firewall
+        icon: lucide:router
+        tags:
+          - router
+          - wan
+        demo: true
+      - id: demo-3
+        name: TrueNAS
+        url: https://nas.home.example
+        categoryId: network
+        description: Storage pools and apps
+        icon: di:truenas-scale
+        tags:
+          - nas
+          - zfs
+        favorite: true
+        demo: true
+      - id: demo-4
+        name: Network DNS
+        url: https://dns.home.example/admin
+        categoryId: network
+        description: Ad blocking and local names
+        icon: di:pi-hole
+        tags:
+          - dns
+          - pihole
+        demo: true
+      - id: demo-5
+        name: Reverse Proxy
+        url: https://proxy.home.example
+        categoryId: network
+        description: Hostnames and certificates
+        icon: di:nginx-proxy-manager
+        tags:
+          - nginx
+          - ssl
+        demo: true
+      - id: demo-6
+        name: Network Monitoring
+        url: https://status.home.example
+        categoryId: network
+        description: Uptime checks and alerts
+        icon: di:uptime-kuma
+        demo: true
+      - id: demo-7
+        name: Home Automation
+        url: https://home.home.example
+        categoryId: network
+        description: Lights, climate and sensors
+        icon: di:home-assistant
+        favorite: true
+        demo: true
+      - id: demo-8
+        name: Mac Workstation
+        url: https://mac.home.example
+        categoryId: compute
+        description: Screen sharing and remote login
+        icon: di:apple-light
+        demo: true
+      - id: demo-9
+        name: Windows Workstation
+        url: https://windows.home.example
+        categoryId: compute
+        description: Remote desktop
+        icon: di:windows-11
+        demo: true
+      - id: demo-10
+        name: NVIDIA DGX Spark
+        url: https://spark.home.example
+        categoryId: compute
+        description: GPU compute node
+        icon: di:nvidia
+        tags:
+          - gpu
+        favorite: true
+        demo: true
+      - id: demo-11
+        name: Linux Servers
+        url: https://cockpit.home.example
+        categoryId: compute
+        description: Cockpit server console
+        icon: di:ubuntu-linux
+        demo: true
+      - id: demo-12
+        name: Virtual Machines
+        url: https://pve.home.example
+        categoryId: compute
+        description: Hypervisor and guests
+        icon: di:proxmox
+        demo: true
+      - id: demo-13
+        name: Docker
+        url: https://logs.home.example
+        categoryId: compute
+        description: Container logs
+        icon: di:docker
+        demo: true
+      - id: demo-14
+        name: Portainer
+        url: https://portainer.home.example
+        categoryId: compute
+        description: Containers and stacks
+        icon: di:portainer
+        favorite: true
+        demo: true
+      - id: demo-15
+        name: Open WebUI
+        url: https://chat.home.example
+        categoryId: ai
+        description: Chat with local models
+        icon: di:open-webui
+        favorite: true
+        demo: true
+      - id: demo-16
+        name: Ollama
+        url: https://ollama.home.example
+        categoryId: ai
+        description: Local model server
+        icon: di:ollama
+        demo: true
+      - id: demo-17
+        name: ComfyUI
+        url: https://comfy.home.example
+        categoryId: ai
+        description: Image generation workflows
+        icon: di:comfyui
+        demo: true
+      - id: demo-18
+        name: JupyterLab
+        url: https://jupyter.home.example
+        categoryId: ai
+        description: Notebooks
+        icon: di:jupyter
+        demo: true
+      - id: demo-19
+        name: NVIDIA Dashboard
+        url: https://gpu.home.example
+        categoryId: ai
+        description: GPU load and memory
+        icon: di:nvidia
+        demo: true
+      - id: demo-20
+        name: Local AI Services
+        url: https://ai.home.example
+        categoryId: ai
+        description: Speech, embeddings and vision
+        icon: lucide:cpu
+        demo: true
+      - id: demo-21
+        name: Model Management
+        url: https://models.home.example
+        categoryId: ai
+        description: Downloaded models
+        icon: di:hugging-face
+        demo: true
+      - id: demo-22
+        name: GitHub
+        url: https://github.com
+        categoryId: dev
+        description: Repositories and pull requests
+        icon: di:github-light
+        demo: true
+      - id: demo-23
+        name: Git Server
+        url: https://git.home.example
+        categoryId: dev
+        description: Self-hosted Git
+        icon: di:gitea
+        favorite: true
+        demo: true
+      - id: demo-24
+        name: CI/CD
+        url: https://ci.home.example
+        categoryId: dev
+        description: Build pipelines
+        icon: di:jenkins
+        demo: true
+      - id: demo-25
+        name: VS Code Server
+        url: https://code.home.example
+        categoryId: dev
+        description: Editor in the browser
+        icon: di:vscode
+        demo: true
+      - id: demo-26
+        name: API Documentation
+        url: https://api.home.example/docs
+        categoryId: dev
+        description: OpenAPI reference
+        icon: di:swagger
+        demo: true
+      - id: demo-27
+        name: Database Management
+        url: https://db.home.example
+        categoryId: dev
+        description: PostgreSQL console
+        icon: di:pgadmin
+        demo: true
+      - id: demo-28
+        name: Container Registry
+        url: https://registry.home.example
+        categoryId: dev
+        description: Private images
+        icon: di:harbor
+        demo: true
+      - id: demo-29
+        name: Supabase
+        url: https://supabase.com/dashboard
+        categoryId: dev
+        description: Hosted database and sign-in
+        icon: di:supabase
+        demo: true
+      - id: demo-30
+        name: TrueNAS Applications
+        url: https://nas.home.example/ui/apps
+        categoryId: storage
+        description: Installed apps
+        icon: di:truenas
+        demo: true
+      - id: demo-31
+        name: File Browser
+        url: https://files.home.example
+        categoryId: storage
+        description: Browse shared folders
+        icon: di:filebrowser
+        demo: true
+      - id: demo-32
+        name: Network Shares
+        url: https://nas.home.example/ui/sharing
+        categoryId: storage
+        description: SMB and NFS shares
+        icon: lucide:folder-tree
+        demo: true
+      - id: demo-33
+        name: Google Drive
+        url: https://drive.google.com
+        categoryId: storage
+        description: Cloud documents
+        icon: di:google-drive
+        demo: true
+      - id: demo-34
+        name: Dropbox
+        url: https://www.dropbox.com/home
+        categoryId: storage
+        description: Cloud files
+        icon: di:dropbox
+        demo: true
+      - id: demo-35
+        name: Backup Management
+        url: https://backup.home.example
+        categoryId: storage
+        description: Backup jobs and history
+        icon: di:duplicati
+        demo: true
+      - id: demo-36
+        name: FOCUS Explorer
+        url: https://explorer.home.example
+        categoryId: storage
+        description: Inventory of the digital estate
+        icon: lucide:compass
+        demo: true
+      - id: demo-37
+        name: Plex
+        url: https://plex.home.example
+        categoryId: media
+        description: Films and series
+        icon: di:plex
+        favorite: true
+        demo: true
+      - id: demo-38
+        name: Jellyfin
+        url: https://jellyfin.home.example
+        categoryId: media
+        description: Open media server
+        icon: di:jellyfin
+        demo: true
+      - id: demo-39
+        name: Music Library
+        url: https://music.home.example
+        categoryId: media
+        description: Streaming from the NAS
+        icon: di:navidrome
+        demo: true
+      - id: demo-40
+        name: Photo Library
+        url: https://photos.home.example
+        categoryId: media
+        description: Photos and albums
+        icon: di:immich
+        demo: true
+      - id: demo-41
+        name: OpenArt
+        url: https://openart.ai
+        categoryId: media
+        description: Image and video generation
+        icon: lucide:palette
+        demo: true
+      - id: demo-42
+        name: Video Rendering
+        url: https://render.home.example
+        categoryId: media
+        description: Encoding queue
+        icon: di:handbrake
+        demo: true
+      - id: demo-43
+        name: Media Management
+        url: https://requests.home.example
+        categoryId: media
+        description: Requests and library
+        icon: di:overseerr
+        demo: true
+      - id: demo-44
+        name: Vaultwarden
+        url: https://vault.home.example
+        categoryId: security
+        description: Passwords
+        icon: di:vaultwarden
+        favorite: true
+        demo: true
+      - id: demo-45
+        name: Certificate Management
+        url: https://certs.home.example
+        categoryId: security
+        description: Certificates and renewals
+        icon: di:lets-encrypt
+        demo: true
+      - id: demo-46
+        name: Security Monitoring
+        url: https://crowdsec.home.example
+        categoryId: security
+        description: Blocked addresses and alerts
+        icon: di:crowdsec
+        demo: true
+      - id: demo-47
+        name: Authentication Services
+        url: https://auth.home.example
+        categoryId: security
+        description: Single sign-on
+        icon: di:authentik
+        demo: true
+      - id: demo-48
+        name: Recipe Box
+        url: https://recipes.home.example
+        categoryId: projects
+        description: Family recipes
+        icon: lucide:book
+        demo: true
+      - id: demo-49
+        name: Garden Log
+        url: https://garden.home.example
+        categoryId: projects
+        description: Soil moisture and harvest notes
+        icon: lucide:line-chart
+        demo: true
+      - id: demo-50
+        name: Jukebox
+        url: https://jukebox.home.example
+        categoryId: projects
+        description: Household playlists
+        icon: lucide:audio-lines
+        demo: true
+      - id: demo-51
+        name: Weather Station
+        url: https://weather.home.example
+        categoryId: projects
+        description: Backyard sensors
+        icon: lucide:thermometer
+        demo: true
+      - id: demo-52
+        name: Development Environments
+        url: https://dev.home.example
+        categoryId: projects
+        description: Work in progress
+        icon: lucide:flask-conical
+        demo: true
+      - id: demo-53
+        name: Testing Environments
+        url: https://test.home.example
+        categoryId: projects
+        description: Pre-release checks
+        icon: lucide:test-tube-diagonal
+        demo: true
+      - id: demo-54
+        name: Production Applications
+        url: https://apps.home.example
+        categoryId: projects
+        description: Live services
+        icon: lucide:rocket
+        demo: true
+      - id: demo-55
+        name: ChatGPT
+        url: https://chatgpt.com
+        categoryId: external
+        description: OpenAI assistant
+        icon: di:chatgpt
+        demo: true
+      - id: demo-56
+        name: Claude
+        url: https://claude.ai
+        categoryId: external
+        description: Anthropic assistant
+        icon: di:claude-ai
+        favorite: true
+        demo: true
+      - id: demo-57
+        name: Gmail
+        url: https://mail.google.com
+        categoryId: external
+        description: Mail
+        icon: di:gmail
+        demo: true
+      - id: demo-58
+        name: Google Calendar
+        url: https://calendar.google.com
+        categoryId: external
+        description: Calendar
+        icon: di:google-calendar
+        demo: true
+      - id: demo-59
+        name: YouTube
+        url: https://www.youtube.com
+        categoryId: external
+        description: Video
+        icon: di:youtube
+        demo: true
+  - id: home
+    name: Home
+    settings:
+      ownerName: Robin
+      theme: graphite
+      mode: dark
+      accent: "#7dd3fc"
+      background:
+        image: ""
+        blur: 24
+        dim: 55
+      displayMode: standard
+      cardSize: small
+      density: cozy
+      clock:
+        hour12: true
+        seconds: false
+        dateStyle: long
+      motion: auto
+      weather:
+        enabled: false
+        label: ""
+        unit: F
+      search:
+        web: true
+        engine: duckduckgo
+        customUrl: ""
+      launch: new
+      showFavorites: true
+      showInfrastructure: true
+      infrastructureCollapsed: false
+      demo: false
+    categories:
+      - id: media
+        name: Media
+        collapsed: false
+      - id: storage
+        name: Storage
+        collapsed: true
+      - id: tools
+        name: Tools
+        collapsed: false
+    apps:
+      - id: films
+        name: Films
+        url: https://films.home.example
+        categoryId: media
+        icon: file:497790947d4666760ce3.png
+        tags:
+          - video
+        favorite: true
+      - id: files
+        name: Files
+        url: http://192.0.2.10:8080
+        categoryId: storage
+        icon: file:be2b853d422e9d46f53f.svg
+        favorite: true
+      - id: music
+        name: Music
+        url: https://music.home.example
+        categoryId: media
+      - id: notes
+        name: Notes
+        url: https://notes.home.example/app
+        categoryId: tools
+        color: "#f0abfc"
+        favorite: true
+      - id: router
+        name: Router
+        url: http://192.0.2.1
+        categoryId: tools
+        hidden: true
+  - id: workshop
+    name: Workshop
+    settings:
+      ownerName: Robin
+      theme: graphite
+      mode: dark
+      accent: "#7dd3fc"
+      background:
+        image: ""
+        blur: 24
+        dim: 55
+      displayMode: standard
+      cardSize: small
+      density: cozy
+      clock:
+        hour12: true
+        seconds: false
+        dateStyle: long
+      motion: auto
+      weather:
+        enabled: false
+        label: ""
+        unit: F
+      search:
+        web: true
+        engine: duckduckgo
+        customUrl: ""
+      launch: new
+      showFavorites: true
+      showInfrastructure: true
+      infrastructureCollapsed: false
+      demo: false
+    categories:
+      - id: media
+        name: Media
+        collapsed: false
+      - id: storage
+        name: Storage
+        collapsed: true
+      - id: tools
+        name: Tools
+        collapsed: false
+    apps:
+      - id: films
+        name: Films
+        url: https://films.home.example
+        categoryId: media
+        icon: file:497790947d4666760ce3.png
+        tags:
+          - video
+        favorite: true
+      - id: files
+        name: Files
+        url: http://192.0.2.10:8080
+        categoryId: storage
+        icon: file:be2b853d422e9d46f53f.svg
+        favorite: true
+      - id: music
+        name: Music
+        url: https://music.home.example
+        categoryId: media
+      - id: notes
+        name: Notes
+        url: https://notes.home.example/app
+        categoryId: tools
+        color: "#f0abfc"
+        favorite: true
+      - id: router
+        name: Router
+        url: http://192.0.2.1
+        categoryId: tools
+        hidden: true

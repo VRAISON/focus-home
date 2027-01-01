@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../focus.schema.json
+#
+# Example layout file (focus.yaml). Every name and address here is made up.
+#
+# To use it: copy it into the data folder as focus.yaml before the first start, or sign in as
+# the owner and load it under Settings > Layouts.
+#
+# FOCUS Home rewrites this file whenever a layout changes in the browser, and reads it again
+# within a few seconds when you edit it by hand.
+#
+# What this file never holds: passwords, integration keys, approved destinations and uploaded
+# pictures. Loading it contacts nothing: a health check that is switched on here still waits
+# until the owner approves its destination in the browser.
+version: 1
+default: home
+profiles:
+  - id: home
+    name: Home
+    settings:
+      ownerName: Alex
+      theme: graphite # graphite | midnight | obsidian | arctic | forest
+      mode: dark # dark | light | auto
+      displayMode: standard # compact | standard | detailed
+      cardSize: medium # small | medium | large
+      density: comfortable # cozy | comfortable | spacious
+      clock: { hour12: true, seconds: false, dateStyle: long }
+      launch: new # new | same
+      search: { web: false, engine: duckduckgo }
+      weather: { enabled: false, label: Home, latitude: null, longitude: null, unit: C }
+    categories:
+      - { id: network, name: Network & Infrastructure, icon: "lucide:network" }
+      - { id: media, name: Media & Creative, icon: "lucide:clapperboard" }
+    apps:
+      - id: router
+        name: Router
+        url: https://192.168.1.1
+        categoryId: network
+        icon: "lucide:router"
+        favorite: true
+        # No health check: the tile shows "Unmonitored".
+      - id: storage
+        name: Storage
+        description: Pools and shares
+        url: https://nas.home.example
+        categoryId: network
+        icon: "lucide:hard-drive"
+        tags: [storage, backups]
+        favorite: true
+        # Checked once a minute after the owner approves https://nas.home.example:443.
+        health: { enabled: true, intervalSec: 60, slowMs: 1500 }
+      - id: films
+        name: Film Library
+        url: http://nas.home.example:32400/web
+        categoryId: media
+        icon: "lucide:clapperboard"
+        # Check a small status address instead of the web page.
+        health: { enabled: true, url: "http://nas.home.example:32400/identity" }

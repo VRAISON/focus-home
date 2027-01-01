@@ -1,0 +1,20 @@
+# Reverse proxy for FOCUS Home. Copy to deploy/Caddyfile and replace the placeholder name.
+#
+# Caddy passes on the name the visitor typed (Host) and adds X-Forwarded-For, X-Forwarded-Proto
+# and X-Forwarded-Host. FOCUS Home believes them only from the address in FOCUS_TRUSTED_PROXIES.
+
+focus.home.example {
+	# Choose how the certificate is made.
+	#
+	# 1. A name that exists only on your home network (the usual case): Caddy makes its own
+	#    certificate authority. Each device must trust it once; the root certificate is in the
+	#    caddy-data volume at /data/caddy/pki/authorities/local/root.crt.
+	tls internal
+	#
+	# 2. A public name you own, with ports 80 and 443 reachable from the internet, or a DNS
+	#    challenge configured: delete the "tls internal" line and Caddy gets a public certificate.
+	#    Reaching FOCUS Home from the internet is not something this project recommends.
+
+	encode zstd gzip
+	reverse_proxy focus-home:8090
+}

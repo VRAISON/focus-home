@@ -1,0 +1,97 @@
+name: Bug report
+description: Something does not work as the documentation says.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this.
+
+        **Do not paste secrets.** No password, setup code, assistant credential, integration key or
+        token, `secrets.key`, backup file or database. Issues are public and stay in search engines.
+
+        **A security problem?** Do not report it here. Follow SECURITY.md in the repository.
+
+        Many messages are explained in docs/TROUBLESHOOTING.md. If you cannot sign in, see docs/RECOVERY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The first line of `focus-admin version` (for example `docker exec <container> focus-admin version`).
+      placeholder: FOCUS Home 0.2.0-rc.1 (database schema 6)
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run it?
+      options:
+        - Docker Compose (docker-compose.yml, plain http)
+        - Docker Compose with the reverse proxy example
+        - Docker, behind my own reverse proxy
+        - TrueNAS SCALE custom app
+        - Without Docker (Node.js)
+        - Other (say which below)
+    validations:
+      required: true
+  - type: input
+    id: upgraded
+    attributes:
+      label: Upgraded from
+      description: The version this installation had before, or "new installation".
+      placeholder: new installation
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, step by step, and what you saw. Quote the exact message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics report (without private details)
+      description: |
+        Run `docker exec <container> focus-admin diagnostics` and paste the result.
+        Do NOT add `--show-private`, and do not paste the file named `focus-home-diagnostics-private.json`.
+        The default report hides host names, links, addresses and paths and never holds secrets.
+        Read it before you paste it, and remove anything you do not want public.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log lines, if any
+      description: |
+        `docker logs <container>`, only the lines around the problem.
+        Replace your own host names and addresses with placeholders such as `nas.home.example` and `192.168.1.x`.
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device (for problems in the interface)
+      placeholder: Firefox 140 on Windows 11; or Safari on an iPhone
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I read what I pasted. It holds no password, code, credential, key or token.
+          required: true
+        - label: The diagnostics report was made without private details.
+          required: true
+        - label: This is not a security problem. (Those go through SECURITY.md.)
+          required: true

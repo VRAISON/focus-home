@@ -1,0 +1,1631 @@
+{
+  "about": "Facts read from the upstream projects by \"node scripts/gen-icons.mjs --refresh-upstream\". Do not edit by hand.",
+  "dashboardIcons": {
+    "repository": "https://github.com/homarr-labs/dashboard-icons",
+    "commit": "d48edaaa9ee9ba390294d558e30497944d43532a",
+    "commitDate": "2026-12-30T11:20:42Z",
+    "checkedOn": "2027-01-01",
+    "matching": {
+      "adguard-home.svg": "7e3c6343f4c6d26d740dbe0db63a4c6a25e1b751",
+      "adminer.svg": "1ac2993dfd2ecfe22e17a2a480425db4e3c51044",
+      "amazon-prime.svg": "d0b1f76cc3fec198c9fae3bc169687eb2f00d379",
+      "amazon.svg": "97afc4ab66fa17e1813d5c88dfa583bbbba6c05a",
+      "anthropic.svg": "26d103d06ed3d6e4cebfbd53911b06bd60327242",
+      "apple-alt.svg": "875eb57f510bdaece6e2ebc01ef581df8dcb9cbd",
+      "apple-light.svg": "3ce2d03ae50e892d5f8a8658c21d0dc119e3fd40",
+      "apple-music.svg": "2b8715f8d958cb94590c3885fec575b34a2a6df6",
+      "apple-tv-plus.svg": "44c2564c253ec930ee9de1b96f0d48e32209f124",
+      "apple.svg": "3230dedfdc63dcb6705e182347e1c4a0516612a0",
+      "argo-cd.svg": "1ac1fbc87cf04432e96b2bef2e0c29275dd0fb53",
+      "authelia.svg": "a7ffe09b180b82ec89234cac9c57505f2cb6aec5",
+      "authentik.svg": "9933084dea517e989b7751111957d1b77b117ddc",
+      "aws.svg": "7c989b0f65741a2345b73245c48e6a8c0bdb3a1a",
+      "beszel.svg": "fa276d248afa844db7f084b24d34ac18ab5a97e7",
+      "bitwarden.svg": "4c595265349e2100722ff197390d4b91ef281724",
+      "blogger.svg": "3be8b1d97bb9001686cffc8c49fb554e8bc67d5d",
+      "cert-manager.svg": "ed4a075404d8f4dd1ccfaec083c0942c63fa3960",
+      "chatgpt.svg": "2312a7744253251dc7f71513d4f929ed3c514e50",
+      "checkmk.svg": "bccbbd7f8175bc314a52908ba4851afc3e93211e",
+      "claude-ai.svg": "879ad81261b34368adc88157297988b77ecef260",
+      "cloudbeaver.svg": "40c369d885c9bd3e98cb9da7254b731939f38649",
+      "cloudflare-zero-trust.svg": "45cdd46d1d6a1577e755ebde0e5c4e0926648c1a",
+      "cloudflare.svg": "9577324d6614378afee8d03a8601033c00f4ba97",
+      "code.svg": "5cb0e77160a240f1f0b3d799bf7e09f4b2dfa93f",
+      "coder.svg": "64d2d97a52febd348966993a87c4c18f9f9a28d9",
+      "comfyui.svg": "72fb132c5414b76fcadfbb337459bebeba101564",
+      "crowdsec.svg": "c9201b4b624a3e3fbf3c20ab1234ac236e86c33e",
+      "debian-linux.svg": "946079972b23bc80dca1462a7644f2fa855aedf2",
+      "discord.svg": "c8cbce66a307cf18da3f8b9e0e5cda90d26c6de8",
+      "disney-plus.svg": "f4111e13c13c6623ec767d1c698f5e9846fa86c5",
+      "docker.svg": "e8fe70d1d4ec19c612833027c13857612a8e9674",
+      "dozzle.svg": "6cf10793e540ba5a306c91b190dec9ce0e1bb8a8",
+      "dropbox.svg": "01a91dc378992e31d96521fda2bd3b47f7ba8864",
+      "duplicati.svg": "21d7aaee35bb6a6d6c506ce3220c5345d484644c",
+      "elasticsearch.svg": "0da0d7081743f5200f0e01f1ae519d8915cad60d",
+      "figma.svg": "9ec15db484f10d33c005b6fa8a583f3e434207ae",
+      "filebrowser.svg": "5c7a36efa7eda5d109ac3932c8ae0edd74d6c078",
+      "files.svg": "0a604f00701a058ad3f339b49ecbdcdbc54a26ac",
+      "gitea.svg": "07505e47565b6a71495491ba72aafc9369fdad52",
+      "github-light.svg": "791468524188c11ea924395381e28756b1ad9164",
+      "github.svg": "c3fbf81da297de155dfe79159051ee667aaab5a6",
+      "gitlab.svg": "f4e50ff1307771f6b70602043020430687c28e36",
+      "glances.svg": "f5e4721bdcbb21b0841221b4638d46ad7eb4a473",
+      "gmail.svg": "62314ae759538861eb7e13702becc0d32525f8f9",
+      "google-calendar.svg": "1c7560437d2f76149c2fe547c60704a92bc7fa23",
+      "google-drive.svg": "c863e807bc6be8351ecae61171e03baaa5539f71",
+      "google-gemini.svg": "ecc24b6c2e6e2e4d32ee85b512794e8c92bc2f1c",
+      "google-photos.svg": "9989c9172426670f00d521e550dd3879bcfd2676",
+      "google.svg": "e9576f74e81e6b6bef315f1efc824a732985415c",
+      "grafana.svg": "5b8e59cf07912e802e6fdd1e8c175dee915bed36",
+      "handbrake.svg": "0625b4c086e9c2dca04e0a3019bc31f7c9607b68",
+      "harbor.svg": "bc0e6e7d088a888e76702715cddf18b838eabc7d",
+      "hbo.svg": "bad7abb713d95b986ac7762adb6fe5d5517a0cee",
+      "heimdall.svg": "7c3113d230ef006e95bca34e83767df0f853c38e",
+      "hetzner.svg": "33ff1b6c1639db483a5f228ffcbe002f63b9d80f",
+      "homarr.svg": "d3f858caf029782351aee61573c9de0805908e14",
+      "home-assistant.svg": "f6d0660d09d7fc99381050ec4ae47cc6f9538fca",
+      "hugging-face.svg": "6d7d17f5989976a3255fb911b797fbb0e7feee9b",
+      "hulu.svg": "e85f3bce552017c204dabc3337ad1b85a59ae8b3",
+      "immich.svg": "5c758ff59976abb323908952c9003216bd7acb75",
+      "invoke-ai.svg": "0249e52b58caa3bd90f2db1e1701c49ced352daa",
+      "jellyfin.svg": "c62f1041c1c6978c2a0f22df904d4f33cb13b3e2",
+      "jenkins.svg": "5558aec4de051538758352358843309f3fd539b9",
+      "jupyter.svg": "ca8b4f89d3caa2886ad4c2687eafb280e819562c",
+      "kasm.svg": "3fc3f5b0f8b6f88d299c4d1b5412ea316ed02b61",
+      "keycloak.svg": "3e8115efc160742cda84171b4bd4414ec59f6af5",
+      "kopia.svg": "46372195613f55df6993134deff9e7c18465699c",
+      "lets-encrypt.svg": "a74c5a4a0b586eb5f7e0d0ddd2361a0a8f160d05",
+      "librenms.svg": "4b3745a156f9648bc58925ba83742cdaa5210c26",
+      "lidarr.svg": "0332ddf2dfc701e4a32021482f8d097d83bc9d84",
+      "linear.svg": "bb830fd5ead3d7907cd98d7474b4c0666ada634b",
+      "linkedin.svg": "3bc0d474f48364116eb5dd65b5d1d7bb6270f2c0",
+      "linux.svg": "70c7a5ab4007d3b2ffcdd11e9343146190a33c1e",
+      "microsoft-365.svg": "d2bb40d578c0d122ddd93cad9f34304876b84faf",
+      "microsoft-teams.svg": "891dccd9d6f302588d1ceeeedc7c995aefbe8269",
+      "minio-light.svg": "fdbdd616db11189f532f7f9d4f31fa6dfb54de24",
+      "minio.svg": "14063e5bb429bd48fbdc8a83acbf5299854139f3",
+      "music-assistant.svg": "a843b0113fd234f257f668d6e1a619af4bbc7bc0",
+      "n8n.svg": "dfc163f84cddaea6a620c1c4071b129ba065f524",
+      "navidrome.svg": "c94c86194e83e0b85b7aabb6b918e0f0c80d5479",
+      "netdata.svg": "2f6c0be5da431e7050817f7037903bdc59a87902",
+      "netflix.svg": "24db0832b3e3d2cc2f7bcb0e4784f192f72eb146",
+      "nextcloud.svg": "841b9d987f91331c13a481a76c4f18005a28dd35",
+      "nginx-proxy-manager.svg": "0b91ca657de33f8a3ccb0337052c430a9f6b919c",
+      "nginx.svg": "277be0823b9574aac1d25f1de89e57c0edda8cb9",
+      "notion.svg": "a05302fc1219e2c850b5af5a61f35ce65535e44f",
+      "nvidia.svg": "c4087bc57b9c4c8c28db6639225b4bcc13847cce",
+      "ollama.svg": "a09cedab08306c5418a61124f4b67eee9e0715bd",
+      "open-webui.svg": "b10742f3fdd8e8f583c1a677f8753bc3e6ea067b",
+      "openai.svg": "eea5a3aa8f88194e3098b824a123ce6e6567c803",
+      "overseerr.svg": "074453277df9bdf9c40578419097d8df000c1efc",
+      "perplexity.svg": "5f5a5ab5c1011b896455dab1876c2ee98318e69b",
+      "pgadmin.svg": "3f6340fd997f8a7c0f08069bcec10f1aa7a28457",
+      "photoprism.svg": "1b60ff82ec618686b1ee2dc547fe49f8f70dd1e7",
+      "pi-hole.svg": "5b023fc6a8e4f2c0fffc6ed84d3147668059bcbe",
+      "plex.svg": "ae62ba73bc72bd6956051eec87b932ea91d9fec6",
+      "portainer.svg": "cc677152e29202bc112d5dc4d1b2d93a5005865c",
+      "postgres.svg": "3f6340fd997f8a7c0f08069bcec10f1aa7a28457",
+      "postgresql.svg": "abacb8f80a2dac0208f2a11792b59eae689db58a",
+      "postiz.svg": "9a5e7ef3b82faa51e5b17cd3919c216221e9ea38",
+      "prometheus.svg": "da19fd6162b9ab0a0a8e211b09cf9dd82ab41e0b",
+      "proxmox.svg": "fa1d9420db1637c3c98295afd4b15176d5f03ab5",
+      "radarr.svg": "a61c56a740b3afed0d2d781ee0d478947c0dd5ad",
+      "rclone.svg": "c306502a6e83ad19755d77649c7bc7f625d08a2c",
+      "reddit.svg": "47a95897de47dfc15060ca50614216fb792f27aa",
+      "redis.svg": "d0829bb11563af57d4a26595e8ba2c6b16adec42",
+      "robinhood.svg": "d0d456755823232f08ff7e1e14eadf2969d8b19e",
+      "s3.svg": "b2521c6d5d52d8d320b2a876531b326fa5da7a6c",
+      "scrutiny.svg": "0c2b4d82aeae1e74fa029d91afc4924d84815cca",
+      "slack.svg": "93234ea6f42ab33fcb8930e8e3423c9f7934011a",
+      "sonarr.svg": "d0c985c0bca0b523e654a81d97b3d2c742420360",
+      "spotify.svg": "083a5ce8986631b9aae2a1331a7c7234780ad84c",
+      "step-ca.svg": "b2442b53a6042cc550cb378550b2ee6a1af053a9",
+      "stripe.svg": "48272a2c58c12ea6812d9079c205099aaab95728",
+      "supabase.svg": "fc5d529810e053c17cfcc6f80ea7b0d09796a4a4",
+      "swagger.svg": "b4580dd7c9c79735dcfa29ea00b491aaea64c996",
+      "syncthing.svg": "e3dbbba4ee0de2815aeb425c954206f8cee65771",
+      "tailscale.svg": "b7d6e8a1905f0eaaa2241dcbce534a3beac0d47f",
+      "tautulli.svg": "917a2a925703b6764a9cc97e8766d46c9f754376",
+      "tdarr.svg": "85e6fb2275f0b29477aa75ddf084da4433ea5e90",
+      "telegram.svg": "e8eba0c4971ebe1e8b6cfee649cffa34a95777ba",
+      "truenas-core.svg": "546c7ec899f5276b9a0f47cb65cfbcaf524624f4",
+      "truenas-scale.svg": "02b94726e4f2ca4c9ee9d1d1b4c9b8cf535b90f8",
+      "truenas.svg": "a24865d9a1068c80d5a3bcf2d63c55fc254c83b5",
+      "twitter.svg": "7d68f90c497b83acd64fa5dc3263b3b964d5bb34",
+      "ubuntu-linux.svg": "851b8efd9c5aba8e57c12c64660f60d871eade59",
+      "unifi-drive.svg": "2f5977ee3f0941a9ba116d9256b8692bf26f1c3b",
+      "unifi.svg": "568197dcdf15e8f2bc974a43d2984ca8b1798312",
+      "uptime-kuma.svg": "3bf6fa6539d6b078fa2583be45a759a70fde3b38",
+      "vault.svg": "63fb9bfaf9c12c96b49f68ccfd7e3e5479393295",
+      "vaultwarden.svg": "f4c992c32a815a16bf2a2bf0362c6f8726eaf0ac",
+      "vercel.svg": "45ca605b19823c2bdd2f898fbfba1df47f18a520",
+      "visual-studio-code.svg": "451218218c3c9b3ff22a4f211c9ed8681714c4cc",
+      "vscode.svg": "5cb0e77160a240f1f0b3d799bf7e09f4b2dfa93f",
+      "watchtower.svg": "fb90363149e1db7783f14c928b030ceb81188583",
+      "wazuh.svg": "78f046c88537d7a5a5280cc6152c84344467dc61",
+      "whatsapp.svg": "3a6f6c815be2f234a0a2ef4d21231a41bf139d84",
+      "windows-11.svg": "08bb298d0800599748c8c2a26750597f48f9e6bd",
+      "wireguard.svg": "1de4ec6662be7347ab8ca9838c02a7961e81fed0",
+      "woodpecker-ci.svg": "64069f3003fe803edc1c4ec8757c4fd37446fbb6",
+      "wordpress.svg": "ec09c0556dc1e663bdba28e2e55e789acde0a508",
+      "x.svg": "e203e20eb6c1730e24cdc71370d8e9b7cd6d1562",
+      "youtube.svg": "13abe204c28b9cb6f1a8450d6bbed48dc0e103fb",
+      "zabbix.svg": "2997d11224d4e05f4acc54e61205c574ccd90a56",
+      "zoom.svg": "c95b30253f4c6b777749c7c53ab8ae1bf04d969e"
+    }
+  },
+  "simpleIconsRemoved": {
+    "source": "https://github.com/simple-icons/simple-icons/releases",
+    "releasesRead": [
+      "6.0.0",
+      "7.0.0",
+      "8.0.0",
+      "9.0.0",
+      "10.0.0",
+      "11.0.0",
+      "12.0.0",
+      "13.0.0",
+      "14.0.0",
+      "15.0.0",
+      "16.0.0"
+    ],
+    "checkedOn": "2027-01-01",
+    "entries": [
+      {
+        "title": "Fedora",
+        "release": "6.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Google Cast",
+        "release": "6.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Koding",
+        "release": "6.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Material-UI",
+        "release": "6.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "PJSIP",
+        "release": "6.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "SaltStack",
+        "release": "6.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Skyliner",
+        "release": "6.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Java",
+        "release": "7.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "TransferWise",
+        "release": "7.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "App Annie",
+        "release": "8.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Data Version Control",
+        "release": "8.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Alitalia",
+        "release": "9.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Linode",
+        "release": "9.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "MonoGames",
+        "release": "9.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "PyTorch Lightning",
+        "release": "9.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "(ISC)²",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Ableton Live",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Acclaim",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AddThis",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Anchor",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AngelList",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Angular Universal",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AngularJS",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Ask Ubuntu",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Atom",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Badgr",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Bath ASU",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "BBC",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "BBC iPlayer",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "byte",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Code Review",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Deezer",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Forestry",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Hurriyetemlak",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Hyperledger",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Jenkins X",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "JFrog Bintray",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "LGTM",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "MediaTemple",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Office",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "OpenTF",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Sendinblue",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "SonarSource",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Sourcegraph",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "TNT",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Twoo",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Untangle",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Uploaded",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "W3C",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "webhint",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "WhiteSource",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Windi CSS",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Winmate",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Xilinx",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Yahoo!",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "YOLO",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "YourTravel.TV",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Z-Wave",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Zend Framework",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "ZeroMQ",
+        "release": "10.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Babylon.js",
+        "release": "11.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Hulu",
+        "release": "11.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Pepsi",
+        "release": "11.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Uno",
+        "release": "11.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "FITE",
+        "release": "12.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Flattr",
+        "release": "12.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Google Bard",
+        "release": "12.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Integromat",
+        "release": "12.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Niantic",
+        "release": "12.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Nintendo Network",
+        "release": "12.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Rome",
+        "release": "12.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Shotcut",
+        "release": "12.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Skynet",
+        "release": "12.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Twitter",
+        "release": "12.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Azure Artifacts",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Azure Data Explorer",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Azure DevOps",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Azure Functions",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Azure Pipelines",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "C#",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Daimler",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Dataverse",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Designer News",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "DocuSign",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Dynamics 365",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Google Domains",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Google Hangouts",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Google My Business",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Google Optimize",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Google Podcasts",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "IBM",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "IBM Cloud",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "IBM Watson",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Internet Explorer",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Academic",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Access",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Azure",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Bing",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Edge",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Excel",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Exchange",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft OneDrive",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft OneNote",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Outlook",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft PowerPoint",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft SharePoint",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft SQL Server",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Store",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Teams",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Translator",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Visio",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microsoft Word",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Minecraft",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Mojang Studios",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Playwright",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Power Apps",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Power Automate",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Power BI",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Power Fx",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Power Pages",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Power Virtual Agents",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "PowerShell",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Skype",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Skype for Business",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Visual Basic",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Visual Studio",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Visual Studio App Center",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Visual Studio Code",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Windows",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Windows 10",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Windows 11",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Windows 95",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Windows Terminal",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Windows XP",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Xamarin",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "XAML",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Xbox",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Yammer",
+        "release": "13.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe Acrobat Reader",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe After Effects",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe Audition",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe Creative Cloud",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe Dreamweaver",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe Fonts",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe Illustrator",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe InDesign",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe Lightroom",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe Lightroom Classic",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe Photoshop",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe Premiere Pro",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Adobe XD",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "ASKfm",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Caffeine",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "CKEditor 4",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Cliqz",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Coil",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "D3.js",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "del.icio.us",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "El Jueves",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Ello",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "FeatHub",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Fluxus",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Foursquare City Guide",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Funimation",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Game & Watch",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Géant",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Katacoda",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "LinkedIn",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Magento",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Marketo",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Microgenetics",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Nintendo",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Nintendo 3DS",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Nintendo DS",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Nintendo GameCube",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Nintendo Switch",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Nuxt.js",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Oracle",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Pokémon",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "RadioPublic",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Realm",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Revue",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Skyrock",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "smash.gg",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Spinrilla",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "StackPath",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Stitcher",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Studyverse",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "T-Mobile",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Tableau",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Tencent QQ",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Tutanota",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Uptobox",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Wii",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Wii U",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Zerply",
+        "release": "14.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Alexa",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon API Gateway",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon CloudWatch",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Cognito",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon DocumentDB",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon DynamoDB",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon EC2",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon ECS",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon EKS",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon ElastiCache",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Fire TV",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Games",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Identity Access Management",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Lumberyard",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Luna",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Music",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Pay",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Prime",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon RDS",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Redshift",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Route 53",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon S3",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Simple Email Service",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon SQS",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Amazon Web Services",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AOL",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AWS Amplify",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AWS Elastic Load Balancing",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AWS Fargate",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AWS Organizations",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AWS Secrets Manager",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Bugsnag",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Codeium",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "cohost",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "CSS3",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Engadget",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Eventbrite",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "F-Secure",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "GoldenLine",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Google Data Studio",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Grubhub",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Jamboard",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Mercedes",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Plus Codes",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Pointy",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "SanDisk",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Prime",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Prime Video",
+        "release": "15.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Aer Lingus",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Aerospike",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AEW",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Affinity",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Affinity Designer",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Affinity Photo",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Affinity Publisher",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Alfa Romeo",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "AlloCiné",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Alteryx",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Altium Designer",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "ALX",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Authy",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Canva",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "CodePen",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Cognizant",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "dbt",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Flipkart",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Google Fit",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Heroku",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Informatica",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "InVision",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Jaguar",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Land Rover",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Logitech",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Logitech G",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "mailbox.org",
+        "release": "16.0.0",
+        "renamedTo": "mailbox"
+      },
+      {
+        "title": "Minetest",
+        "release": "16.0.0",
+        "renamedTo": "Luanti"
+      },
+      {
+        "title": "Mulesoft",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "MuseScore",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Nexus Mods",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "OpenAI",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Pocket",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Quip",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Salesforce",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Scribd",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "SendGrid",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Shutterstock",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Slack",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "TuneIn",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Twilio",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Walmart",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Warner Bros.",
+        "release": "16.0.0",
+        "renamedTo": null
+      },
+      {
+        "title": "Western Digital",
+        "release": "16.0.0",
+        "renamedTo": null
+      }
+    ]
+  }
+}

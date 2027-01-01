@@ -1,0 +1,31 @@
+{
+  "format": "focus-home-share",
+  "version": 1,
+  "kind": "recipe",
+  "name": "Media evening",
+  "description": "Everything for the sofa on one small page.",
+  "style": { "displayMode": "compact", "cardSize": "large", "showFavorites": true, "showInfrastructure": false },
+  "groups": [
+    { "key": "watch-and-listen", "name": "Watch and listen", "icon": "lucide:clapperboard" },
+    { "key": "library", "name": "Library", "icon": "lucide:folder-tree" }
+  ],
+  "slots": [
+    {
+      "key": "media-server",
+      "label": "Media server",
+      "group": "watch-and-listen",
+      "icon": "lucide:clapperboard",
+      "favorite": true
+    },
+    { "key": "music", "label": "Music", "group": "watch-and-listen", "icon": "lucide:audio-lines", "favorite": true },
+    { "key": "photos", "label": "Photos", "group": "watch-and-listen", "icon": "lucide:palette" },
+    {
+      "key": "requests",
+      "label": "Requests",
+      "group": "library",
+      "icon": "lucide:book",
+      "hint": "Where the household asks for something new."
+    },
+    { "key": "storage", "label": "Storage", "group": "library", "icon": "lucide:hard-drive" }
+  ]
+}

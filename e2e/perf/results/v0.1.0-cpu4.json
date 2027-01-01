@@ -1,0 +1,154 @@
+{
+  "label": "v0.1.0-cpu4",
+  "measuredAt": "2027-01-01T03:08:36.054Z",
+  "machine": {
+    "platform": "darwin arm64",
+    "cpus": 14,
+    "node": "v26.5.0",
+    "browser": "chromium 161.0.8219.4 (headless)"
+  },
+  "conditions": "Server and browser on the same machine over 127.0.0.1, no network throttling, processor slowed 4×, cold browser cache for every load, signed in as the owner, window 1440×900.",
+  "serverEgressAttempts": 0,
+  "builtInterfaceOnDisk": {
+    "files": 346,
+    "bytes": 3094726,
+    "gzipBytes": 1569651,
+    "scriptsAndStyles": {
+      "files": 7,
+      "bytes": 642746,
+      "gzipBytes": 202917
+    },
+    "largest": [
+      {
+        "file": "assets/index-DsqJ7gjp.js",
+        "bytes": 533703,
+        "gzipBytes": 171838
+      },
+      {
+        "file": "assets/index-D367pwhB.css",
+        "bytes": 52628,
+        "gzipBytes": 11978
+      },
+      {
+        "file": "assets/layout-fetched-BWMQxEXb.js",
+        "bytes": 36956,
+        "gzipBytes": 11700
+      },
+      {
+        "file": "assets/drag-measure-CRT6T8V8.js",
+        "bytes": 14609,
+        "gzipBytes": 5118
+      },
+      {
+        "file": "assets/measure-BLfr93mm.js",
+        "bytes": 2711,
+        "gzipBytes": 1232
+      },
+      {
+        "file": "sw.js",
+        "bytes": 1549,
+        "gzipBytes": 694
+      }
+    ]
+  },
+  "layouts": {
+    "built-in": {
+      "applications": "the product’s own example layout",
+      "load": {
+        "runs": 5,
+        "firstInteractiveLauncherMs": {
+          "median": 244,
+          "all": [248, 242, 244, 240, 244]
+        },
+        "firstContentfulPaintMs": {
+          "median": 96
+        },
+        "domContentLoadedMs": {
+          "median": 35
+        },
+        "loadEventMs": {
+          "median": 36
+        },
+        "requests": 57,
+        "transferredBytes": 949353,
+        "bundleBytes": 590143,
+        "byKind": {
+          "Document": {
+            "requests": 1,
+            "bytes": 1362
+          },
+          "Stylesheet": {
+            "requests": 1,
+            "bytes": 53239
+          },
+          "Script": {
+            "requests": 2,
+            "bytes": 535542
+          },
+          "Image": {
+            "requests": 47,
+            "bytes": 166679
+          },
+          "Font": {
+            "requests": 3,
+            "bytes": 178880
+          },
+          "Fetch": {
+            "requests": 3,
+            "bytes": 13346
+          }
+        }
+      },
+      "idle": null
+    },
+    "large": {
+      "applications": "250 applications",
+      "load": {
+        "runs": 5,
+        "firstInteractiveLauncherMs": {
+          "median": 403,
+          "all": [403, 415, 413, 398, 370]
+        },
+        "firstContentfulPaintMs": {
+          "median": 100
+        },
+        "domContentLoadedMs": {
+          "median": 35
+        },
+        "loadEventMs": {
+          "median": 35
+        },
+        "requests": 11,
+        "transferredBytes": 846126,
+        "bundleBytes": 590143,
+        "byKind": {
+          "Document": {
+            "requests": 1,
+            "bytes": 1362
+          },
+          "Stylesheet": {
+            "requests": 1,
+            "bytes": 53239
+          },
+          "Script": {
+            "requests": 2,
+            "bytes": 535542
+          },
+          "Image": {
+            "requests": 1,
+            "bytes": 0
+          },
+          "Font": {
+            "requests": 3,
+            "bytes": 178880
+          },
+          "Fetch": {
+            "requests": 3,
+            "bytes": 77103
+          }
+        }
+      },
+      "idle": null
+    }
+  }
+}

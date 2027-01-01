@@ -1,0 +1,1147 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist-mono";
+
+/* ---------- Design tokens ----------
+   A theme sets a hue (--h), how much of it tints the greys (--c) and a default accent.
+   The mode (dark or light) sets the lightness scale. Everything else derives from those. */
+:root {
+  --h: 262;
+  --c: 0.006;
+  --accent: #8fa8ff;
+  --ok: #3fcf8e;
+  --warn: #f2b84b;
+  --bad: #f2695c;
+  --idle: #7d828c;
+  --radius: 14px;
+  --gap: 10px;
+  --scale: 1;
+  --wall-blur: 24px;
+  --wall-dim: 0.55;
+  font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "cv11", "ss03", "calt";
+}
+:root[data-theme="graphite"] {
+  --h: 262;
+  --c: 0.006;
+  --accent-d: #8fa8ff;
+}
+:root[data-theme="midnight"] {
+  --h: 268;
+  --c: 0.034;
+  --accent-d: #9d8cff;
+}
+:root[data-theme="obsidian"] {
+  --h: 60;
+  --c: 0.002;
+  --accent-d: #e9b872;
+}
+:root[data-theme="arctic"] {
+  --h: 228;
+  --c: 0.022;
+  --accent-d: #6fd0f2;
+}
+:root[data-theme="forest"] {
+  --h: 158;
+  --c: 0.02;
+  --accent-d: #63cf9b;
+}
+
+:root,
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: oklch(0.162 var(--c) var(--h));
+  --bg-glow-1: color-mix(in oklch, var(--accent) 17%, transparent);
+  --bg-glow-2: oklch(0.45 calc(var(--c) * 4 + 0.04) calc(var(--h) + 50) / 0.2);
+  --panel: oklch(0.212 var(--c) var(--h) / 0.78);
+  --panel-solid: oklch(0.205 var(--c) var(--h));
+  --surface: oklch(1 0 0 / 0.034);
+  --surface-2: oklch(1 0 0 / 0.062);
+  --surface-3: oklch(1 0 0 / 0.1);
+  --line: oklch(1 0 0 / 0.07);
+  --line-2: oklch(1 0 0 / 0.14);
+  --fg: oklch(0.965 0.004 var(--h));
+  --fg-2: oklch(0.8 0.008 var(--h));
+  /* Both greys are text colours and are kept at 4.5:1 or better on every surface they sit on. */
+  --mute: oklch(0.72 0.012 var(--h));
+  --faint: oklch(0.665 0.012 var(--h));
+  /* Status colours when they are used for words rather than marks. */
+  --ok-ink: var(--ok);
+  --warn-ink: var(--warn);
+  --bad-ink: #ff8a7d;
+  --shadow: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 12px 32px -16px oklch(0 0 0 / 0.55);
+  --shadow-pop: 0 1px 0 oklch(1 0 0 / 0.06) inset, 0 24px 64px -12px oklch(0 0 0 / 0.7), 0 0 0 1px oklch(0 0 0 / 0.35);
+  --glow-mix: 22%;
+  --icon-ink: oklch(0.97 0 0);
+}
+:root[data-mode="light"] {
+  color-scheme: light;
+  --bg: oklch(0.972 calc(var(--c) * 0.7 + 0.002) var(--h));
+  --bg-glow-1: color-mix(in oklch, var(--accent) 16%, transparent);
+  --bg-glow-2: oklch(0.86 calc(var(--c) * 3 + 0.03) calc(var(--h) + 50) / 0.35);
+  --panel: oklch(1 0 0 / 0.8);
+  --panel-solid: oklch(0.995 0.002 var(--h));
+  --surface: oklch(1 0 0 / 0.66);
+  --surface-2: oklch(1 0 0 / 0.95);
+  --surface-3: oklch(0.2 0.01 var(--h) / 0.07);
+  --line: oklch(0.2 0.02 var(--h) / 0.09);
+  --line-2: oklch(0.2 0.02 var(--h) / 0.2);
+  --fg: oklch(0.21 0.012 var(--h));
+  --fg-2: oklch(0.37 0.014 var(--h));
+  --mute: oklch(0.47 0.014 var(--h));
+  --faint: oklch(0.52 0.012 var(--h));
+  --ok-ink: #12693f;
+  --warn-ink: #7d5200;
+  --bad-ink: #a83228;
+  --ok: #1f9d63;
+  --warn: #b87a0a;
+  --bad: #d1463a;
+  --idle: #9097a3;
+  --shadow: 0 1px 2px oklch(0.2 0.02 var(--h) / 0.05), 0 10px 28px -18px oklch(0.2 0.02 var(--h) / 0.25);
+  --shadow-pop: 0 24px 64px -16px oklch(0.2 0.02 var(--h) / 0.32), 0 0 0 1px oklch(0.2 0.02 var(--h) / 0.08);
+  --glow-mix: 14%;
+  --icon-ink: oklch(0.22 0.01 var(--h));
+  /* How much of an application's own colour its letter tile keeps; the rest is ink, for 4.5:1 on a light tile. */
+  --letter-tint: 35%;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-solid: var(--panel-solid);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-idle: var(--idle);
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-pop);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: -0.003em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: color-mix(in oklch, var(--accent) 35%, transparent);
+}
+/* A dialog takes focus itself when it opens. It is not a control, so it shows no ring; nor does anything marked data-focus-ring="none". */
+:focus-visible:not([role="dialog"], [role="alertdialog"], [data-focus-ring="none"]) {
+  outline: 2px solid color-mix(in oklch, var(--accent) 75%, transparent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+[role="dialog"]:focus,
+[role="alertdialog"]:focus,
+[data-focus-ring="none"]:focus {
+  outline: none;
+}
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+}
+/* Component classes sit in a layer so that utility classes on the same element win. */
+@layer components {
+  .clock {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum", "cv11", "ss01";
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---------- Atmosphere ---------- */
+  .atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .atmosphere::before,
+  .atmosphere::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+  }
+  .atmosphere::before {
+    width: 58vw;
+    height: 46vh;
+    left: -12vw;
+    top: -22vh;
+    background: var(--bg-glow-1);
+  }
+  .atmosphere::after {
+    width: 46vw;
+    height: 44vh;
+    right: -10vw;
+    bottom: -24vh;
+    background: var(--bg-glow-2);
+  }
+  .wallpaper {
+    position: fixed;
+    inset: -40px;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(var(--wall-blur));
+    transform: scale(1.04);
+  }
+  .wallpaper-dim {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: var(--bg);
+    opacity: var(--wall-dim);
+  }
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Surfaces ---------- */
+  .glass {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(22px) saturate(1.3);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow: var(--shadow);
+  }
+  .pop {
+    background: var(--panel-solid);
+    border: 1px solid var(--line-2);
+    box-shadow: var(--shadow-pop);
+  }
+  /* A panel is opaque. It used to be 86% see-through over a blur of the page, but a blur only sees what
+     is inside the nearest ancestor that is itself blurred, faded or moved: inside the search box (which
+     has a blur of its own) and inside a dialog while it fades in, there was nothing for it to blur, and
+     in Firefox and WebKit the page showed through the text. What a panel says must not depend on that. */
+
+  /* ---------- Application card ----------
+   --tint is the application's own colour; it lights the card softly on hover. */
+  .card {
+    --tint: var(--accent);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition:
+      background 0.18s ease,
+      border-color 0.18s ease,
+      transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.25s ease;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -30px;
+    top: 50%;
+    width: 150px;
+    height: 150px;
+    translate: 0 -50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklch, var(--tint) var(--glow-mix), transparent),
+      transparent
+    );
+    opacity: 0.45;
+    transition:
+      opacity 0.25s ease,
+      scale 0.35s ease;
+    pointer-events: none;
+  }
+  .card:hover,
+  .card:focus-visible,
+  .card[data-active="true"] {
+    background: var(--surface-2);
+    border-color: color-mix(in oklch, var(--tint) 26%, var(--line-2));
+    transform: translateY(-1px);
+    box-shadow:
+      0 10px 30px -18px color-mix(in oklch, var(--tint) 60%, transparent),
+      var(--shadow);
+  }
+  .card:hover::before,
+  .card:focus-visible::before,
+  .card[data-active="true"]::before {
+    opacity: 1;
+    scale: 1.25;
+  }
+  .card:active {
+    transform: translateY(0) scale(0.992);
+  }
+  .card.tile::before {
+    left: 50%;
+    top: 2px;
+    translate: -50% 0;
+    width: 120px;
+    height: 110px;
+  }
+  .card .reveal {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .card:hover .reveal,
+  .card:focus-within .reveal {
+    opacity: 1;
+  }
+  /* On a touch screen nothing can hover, so the card keeps one menu button of its own (see Cards.tsx)
+     beside the text, never on top of it. */
+  @media (hover: none) {
+    .card .reveal {
+      display: none;
+    }
+  }
+  .card .touch-menu {
+    display: none;
+  }
+  @media (hover: none) {
+    .card .touch-menu {
+      display: grid;
+    }
+  }
+
+  .icon-tile {
+    --tint: var(--accent);
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 27%;
+    background: linear-gradient(
+      160deg,
+      color-mix(in oklch, var(--tint) 17%, var(--surface-2)),
+      color-mix(in oklch, var(--tint) 7%, var(--surface))
+    );
+    box-shadow:
+      0 0 0 1px color-mix(in oklch, var(--tint) 18%, var(--line)) inset,
+      0 6px 16px -10px color-mix(in oklch, var(--tint) 70%, transparent);
+  }
+  .icon-mask {
+    display: block;
+    background: var(--ink, var(--tint));
+    -webkit-mask: var(--src) center / contain no-repeat;
+    mask: var(--src) center / contain no-repeat;
+  }
+
+  /* ---------- Status ----------
+   A state is a mark with a shape of its own (see ui/StatusBadge.tsx), a colour, and words beside it
+   or, where there is no room, words for a screen reader. */
+  .dot {
+    position: relative;
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    line-height: 0;
+    color: var(--idle);
+  }
+  .dot[data-state="up"] {
+    color: var(--ok);
+  }
+  .dot[data-state="warning"] {
+    color: var(--warn);
+  }
+  .dot[data-state="down"] {
+    color: var(--bad);
+  }
+  .dot[data-state="stale"],
+  .dot[data-state="checking"] {
+    color: var(--mute);
+  }
+  /* Only the overall health indicator breathes; a page full of pulsing marks would not be calm. */
+  .dot.pulse[data-state="up"]::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 50%;
+    background: var(--ok);
+    animation: ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  /* The mark with its word. The word is ordinary text; only the mark carries the colour, except
+     where something needs attention. */
+  .status-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    color: var(--mute);
+    white-space: nowrap;
+  }
+  .status-label[data-state="warning"] {
+    color: var(--warn-ink);
+  }
+  .status-label[data-state="down"] {
+    color: var(--bad-ink);
+  }
+  @keyframes ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Controls ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--fg-2);
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+  .btn:hover {
+    background: var(--surface-2);
+    border-color: var(--line-2);
+    color: var(--fg);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: transparent;
+    color: oklch(0.18 0.02 var(--h));
+    font-weight: 600;
+  }
+  .btn.primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn.ghost {
+    border-color: transparent;
+    background: transparent;
+  }
+  .btn.ghost:hover {
+    background: var(--surface-2);
+  }
+  .btn.danger:hover {
+    color: var(--bad);
+    border-color: color-mix(in oklch, var(--bad) 40%, transparent);
+  }
+  .btn.icon {
+    width: 30px;
+    padding: 0;
+  }
+  .btn.on {
+    background: color-mix(in oklch, var(--accent) 16%, var(--surface));
+    border-color: color-mix(in oklch, var(--accent) 40%, transparent);
+    color: var(--fg);
+  }
+  .field {
+    width: 100%;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--fg);
+    font-size: 13px;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+  textarea.field {
+    height: auto;
+    padding: 8px 10px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .field:hover {
+    border-color: var(--line-2);
+  }
+  .field:focus {
+    outline: none;
+    border-color: color-mix(in oklch, var(--accent) 60%, transparent);
+    background: var(--surface-2);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 14%, transparent);
+  }
+  .field::placeholder {
+    color: var(--faint);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 26px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238a8f99' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+  }
+  select.field option {
+    background: var(--panel-solid);
+    color: var(--fg);
+  }
+  .label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--mute);
+  }
+  .eyebrow {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    background: var(--surface-3);
+    color: var(--fg-2);
+  }
+  .chip.demo {
+    background: color-mix(in oklch, var(--warn) 16%, transparent);
+    color: var(--warn-ink);
+  }
+  .chip.live {
+    background: color-mix(in oklch, var(--ok) 15%, transparent);
+    color: var(--ok-ink);
+  }
+  .kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 5px;
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--mute);
+    font-family: inherit;
+  }
+  .scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .switch {
+    position: relative;
+    flex: none;
+    width: 32px;
+    height: 19px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    transition: background 0.18s;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--fg-2);
+    transition:
+      transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background 0.18s;
+  }
+  .switch[aria-checked="true"] {
+    background: var(--accent);
+    border-color: transparent;
+  }
+  .switch[aria-checked="true"]::after {
+    transform: translateX(13px);
+    background: oklch(0.18 0.02 var(--h));
+  }
+
+  /* Groups flow in columns so that short and long groups pack without gaps. */
+  .groups {
+    column-width: calc(390px * var(--col-scale, 1));
+    column-gap: 18px;
+  }
+  .groups > * {
+    break-inside: avoid;
+    margin-bottom: 18px;
+  }
+
+  /* ---------- Dialogs ----------
+   Centred on a wide screen. On a narrow one (keep the width in step with NARROW in components/ui/hooks.ts)
+   a dialog is a sheet that rises from the bottom edge, so its buttons sit under the thumb. */
+  .dialog-host {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+  }
+  .dialog-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 100%;
+    max-width: var(--dialog-w, 560px);
+    max-height: min(88vh, 820px);
+    border-radius: 18px;
+  }
+  /* The sheet leaves a strip of the page showing above it; the small-viewport unit keeps that true under a phone's toolbars. */
+  :root {
+    --sheet-max: 92vh;
+  }
+  @supports (height: 1dvh) {
+    :root {
+      --sheet-max: 92dvh;
+    }
+  }
+  .dialog-host.sheet {
+    place-items: end center;
+    padding: 0;
+  }
+  .dialog-panel.sheet {
+    max-width: none;
+    max-height: var(--sheet-max);
+    border-radius: 18px 18px 0 0;
+    border-bottom-width: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  @media (max-width: 639.98px) {
+    .dialog-host.auto {
+      place-items: end center;
+      padding: 0;
+    }
+    .dialog-panel.auto {
+      max-width: none;
+      max-height: var(--sheet-max);
+      border-radius: 18px 18px 0 0;
+      border-bottom-width: 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+}
+
+/* ---------- Reduced motion ----------
+   Outside every layer on purpose: a rule outside a layer beats the component and utility layers whatever
+   their selectors, so these switch all movement off without needing to be marked important. */
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms;
+  animation-iteration-count: 1;
+  transition-duration: 0.001ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) *,
+  :root:not([data-motion="full"]) *::before,
+  :root:not([data-motion="full"]) *::after {
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.001ms;
+  }
+}
+
+/* ---------- Access: setup, sign-in, password change, recovery; Security and Household settings ---------- */
+@layer components {
+  .access-card {
+    padding: 22px;
+    border-radius: 18px;
+    background: var(--panel-solid);
+    border: 1px solid var(--line-2);
+    box-shadow: var(--shadow-pop);
+  }
+  /* A little roomier than the dashboard's own controls: these forms are used rarely and must not be fiddly. */
+  .access .btn {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .access .field {
+    height: 38px;
+    font-size: 14px;
+  }
+  .access .label {
+    font-size: 12.5px;
+    color: var(--fg-2);
+  }
+  .access .field::placeholder,
+  .roomy .field::placeholder {
+    color: var(--mute);
+  }
+  /* A field the server refused is marked by its border and by the message under the form, not by colour alone. */
+  .field[aria-invalid="true"] {
+    border-color: color-mix(in oklch, var(--bad) 70%, transparent);
+  }
+  .access-note {
+    display: flex;
+    gap: 9px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--fg-2);
+  }
+  .access-note.bad {
+    border-color: color-mix(in oklch, var(--bad) 45%, transparent);
+    background: color-mix(in oklch, var(--bad) 9%, transparent);
+    color: var(--fg);
+  }
+  .access-note.bad > svg {
+    color: var(--bad);
+  }
+  .access-note.warn {
+    border-color: color-mix(in oklch, var(--warn) 45%, transparent);
+    background: color-mix(in oklch, var(--warn) 8%, transparent);
+  }
+  .access-note.warn > svg {
+    color: var(--warn);
+  }
+  .access-note.ok > svg {
+    color: var(--ok);
+  }
+  .copy-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 8px 8px 8px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    color: var(--fg);
+  }
+  /* The "show what I typed" button inside a password box. */
+  .peek {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 100%;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--mute);
+  }
+  .peek:hover,
+  .peek[aria-pressed="true"] {
+    color: var(--fg);
+  }
+  /* Two choices side by side where exactly one is on (who is signing in). */
+  .pick {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .pick button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    white-space: nowrap;
+    color: var(--fg-2);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .pick button:hover {
+    color: var(--fg);
+  }
+  .pick button[aria-pressed="true"] {
+    background: var(--surface-3);
+    color: var(--fg);
+    box-shadow: 0 0 0 1px var(--line-2) inset;
+  }
+  /* A button that reads as a link, for a small secondary action inside a sentence or under a form. */
+  .linkish {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fg-2);
+    font-size: 12.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--line-2);
+  }
+  .linkish:hover {
+    color: var(--fg);
+    text-decoration-color: currentColor;
+  }
+  /* One of the ways to start, on the screen shown after setup. */
+  .choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 13px;
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    text-align: left;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .choice:hover {
+    background: var(--surface-2);
+    border-color: color-mix(in oklch, var(--accent) 45%, var(--line-2));
+  }
+  .choice:disabled {
+    opacity: 0.55;
+    cursor: progress;
+  }
+  /* A small label with an icon that says what state something is in (never the colour alone). */
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--surface-3);
+    color: var(--fg-2);
+  }
+  .state.ok {
+    background: color-mix(in oklch, var(--ok) 14%, transparent);
+    color: var(--fg);
+  }
+  .state.ok > svg {
+    color: var(--ok);
+  }
+  .state.warn {
+    background: color-mix(in oklch, var(--warn) 14%, transparent);
+    color: var(--fg);
+  }
+  .state.warn > svg {
+    color: var(--warn);
+  }
+  .state.off > svg {
+    color: var(--mute);
+  }
+  /* In the review of an assistant's draft: an app that changes group. The arrow and the words beside it
+     carry the meaning; the tint only helps the eye find them. */
+  .moved {
+    background: color-mix(in oklch, var(--accent) 11%, transparent);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  /* A tick box row with a full-width target. */
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 32px;
+    padding: 2px 0;
+    font-size: 12.5px;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .check-row input {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+  }
+
+  /* Comfortable targets for a finger: at least 44px on a narrow screen or a touch screen. */
+  @media (max-width: 639.98px), (pointer: coarse) {
+    .access .btn,
+    .access .field,
+    .roomy .btn,
+    .roomy .field {
+      min-height: 44px;
+    }
+    .access .btn.icon,
+    .roomy .btn.icon {
+      min-width: 44px;
+    }
+    .pick button,
+    .check-row {
+      min-height: 44px;
+    }
+    .peek {
+      width: 44px;
+    }
+    .linkish {
+      min-height: 44px;
+      padding: 0 2px;
+    }
+    .roomy .switch::before {
+      content: "";
+      position: absolute;
+      inset: -14px -7px;
+    }
+    .access-card {
+      padding: 18px 16px;
+    }
+  }
+}
+
+/* Colours of <button> elements set by a class have to sit outside the layers, because the reset near the
+   top (button { color: inherit }) is outside them too and would otherwise win. Without this the label of a
+   primary button takes the page's light text colour and is about 2:1 against the accent. */
+.btn.primary {
+  color: oklch(0.18 0.02 var(--h));
+}
+.peek {
+  color: var(--mute);
+}
+.peek:hover,
+.peek[aria-pressed="true"] {
+  color: var(--fg);
+}
+.pick button,
+.linkish {
+  color: var(--fg-2);
+}
+.pick button:hover,
+.pick button[aria-pressed="true"],
+.linkish:hover {
+  color: var(--fg);
+}
+
+/* ---------- Health: cards, favourites, the infrastructure strip, the drawer ---------- */
+@layer components {
+  /* Rows that fill their width: the number of columns is worked out in script (ui/useEvenColumns.ts) so
+     that every row holds the same number of tiles, and set here as --cols. */
+  .even-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+    gap: 8px;
+  }
+  /* A name that may take two lines. Its full text is always in the page for a screen reader, and is
+     shown whole beside the card on keyboard focus (see health/CardTip.tsx). */
+  .clamp-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  /* A card's name while the layout is being arranged: up to three lines, broken between words only.
+     A single word wider than the card is cut at the edge instead of being split. */
+  .edit-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  .infra-tile {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 8px 12px 7px;
+  }
+  .infra-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .infra-source {
+    margin-top: auto;
+    font-size: 10.5px;
+    line-height: 1.3;
+    color: var(--mute);
+    overflow-wrap: anywhere;
+  }
+  /* The overall health pill in the header. */
+  .health-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    padding: 4px 12px 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--fg-2);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .health-pill:hover {
+    background: var(--surface-2);
+    border-color: var(--line-2);
+  }
+  .health-pill .unread {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--accent) 22%, transparent);
+    color: var(--fg);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  /* One line of the drawer or of a list in Settings: an application, what happened, and when. */
+  .health-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px;
+    text-align: left;
+  }
+  button.health-row:hover {
+    background: var(--surface);
+  }
+  .health-timeline {
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
+    height: 34px;
+  }
+  .health-timeline > span {
+    flex: 1 1 0;
+    min-width: 2px;
+    border-radius: 1.5px;
+  }
+  .health-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .health-table th {
+    padding: 6px 8px;
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .health-table td {
+    padding: 6px 8px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .mono-line {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Comfortable targets for a finger in the header and on the dashboard's own controls. */
+  @media (pointer: coarse) {
+    header .btn,
+    .health-pill {
+      min-height: 44px;
+    }
+    header .btn {
+      min-width: 44px;
+    }
+  }
+}
+.status-label {
+  color: var(--mute);
+}
+.status-label[data-state="warning"] {
+  color: var(--warn-ink);
+}
+.status-label[data-state="down"] {
+  color: var(--bad-ink);
+}
+button.health-pill {
+  color: var(--fg-2);
+}

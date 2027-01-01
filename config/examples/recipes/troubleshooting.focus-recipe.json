@@ -1,0 +1,41 @@
+{
+  "format": "focus-home-share",
+  "version": 1,
+  "kind": "recipe",
+  "name": "Troubleshooting",
+  "description": "A short view for when something is not working: what everything else depends on first, then the services people ask about.",
+  "style": { "displayMode": "detailed", "density": "comfortable", "showFavorites": true, "showInfrastructure": true },
+  "groups": [
+    { "key": "check-first", "name": "Check first", "icon": "lucide:network" },
+    { "key": "storage", "name": "Storage", "icon": "lucide:hard-drive" },
+    { "key": "people-ask", "name": "What people ask about", "icon": "lucide:clapperboard" }
+  ],
+  "slots": [
+    {
+      "key": "router",
+      "label": "Router",
+      "group": "check-first",
+      "icon": "lucide:router",
+      "favorite": true,
+      "hint": "The gateway of your home network."
+    },
+    {
+      "key": "dns",
+      "label": "Network DNS",
+      "group": "check-first",
+      "icon": "lucide:globe",
+      "hint": "Name lookups and ad blocking."
+    },
+    {
+      "key": "reverse-proxy",
+      "label": "Reverse proxy",
+      "group": "check-first",
+      "icon": "lucide:shield",
+      "hint": "Where your host names and certificates live."
+    },
+    { "key": "file-server", "label": "File server", "group": "storage", "icon": "lucide:server", "favorite": true },
+    { "key": "backups", "label": "Backups", "group": "storage", "icon": "lucide:hard-drive" },
+    { "key": "media-server", "label": "Media server", "group": "people-ask", "icon": "lucide:clapperboard" },
+    { "key": "home-automation", "label": "Home automation", "group": "people-ask", "icon": "lucide:thermometer" }
+  ]
+}

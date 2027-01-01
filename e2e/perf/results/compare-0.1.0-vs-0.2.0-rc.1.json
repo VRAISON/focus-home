@@ -1,0 +1,391 @@
+{
+  "measuredAt": "2027-01-01T07:05:29.917Z",
+  "machine": {
+    "platform": "darwin arm64",
+    "cpus": 14,
+    "cpu": "Apple M4 Max",
+    "node": "v26.5.0",
+    "browser": "chromium 161.0.8219.4 (headless)"
+  },
+  "runs": 11,
+  "layouts": {
+    "built-in": {
+      "0.1.0": {
+        "launcherMs": {
+          "median": 59.60000002384186,
+          "min": 58.300000071525574,
+          "max": 67.10000002384186,
+          "all": [67, 60, 62, 67, 60, 60, 60, 60, 59, 58, 67]
+        },
+        "fcpMs": 88,
+        "dclMs": 16,
+        "loadMs": 16.100000023841858,
+        "lastScriptFetchedMs": 6.199999928474426,
+        "requests": 57,
+        "transferredBytes": 949353,
+        "bundleBytes": 590143,
+        "byKind": {
+          "Document": {
+            "requests": 1,
+            "bytes": 1362
+          },
+          "Stylesheet": {
+            "requests": 1,
+            "bytes": 53239
+          },
+          "Script": {
+            "requests": 2,
+            "bytes": 535542
+          },
+          "Image": {
+            "requests": 47,
+            "bytes": 166679
+          },
+          "Fetch": {
+            "requests": 3,
+            "bytes": 13651
+          },
+          "Font": {
+            "requests": 3,
+            "bytes": 178880
+          }
+        },
+        "idle": {
+          "seconds": 60,
+          "requests": 8,
+          "requestsPerMinute": 8,
+          "byRequest": {
+            "GET /api/status": 4,
+            "GET /api/metrics": 4
+          },
+          "blocked": 0
+        }
+      },
+      "0.2.0-rc.1": {
+        "launcherMs": {
+          "median": 95.70000004768372,
+          "min": 94.19999992847443,
+          "max": 101.60000002384186,
+          "all": [94, 99, 98, 95, 97, 101, 94, 95, 96, 95, 102]
+        },
+        "fcpMs": 124,
+        "dclMs": 45.39999997615814,
+        "loadMs": 45.89999997615814,
+        "lastScriptFetchedMs": 33.299999952316284,
+        "requests": 15,
+        "transferredBytes": 420919,
+        "bundleBytes": 216321,
+        "byKind": {
+          "Document": {
+            "requests": 1,
+            "bytes": 1681
+          },
+          "Stylesheet": {
+            "requests": 1,
+            "bytes": 13573
+          },
+          "Script": {
+            "requests": 2,
+            "bytes": 201067
+          },
+          "Fetch": {
+            "requests": 7,
+            "bytes": 24761
+          },
+          "Image": {
+            "requests": 1,
+            "bytes": 0
+          },
+          "Font": {
+            "requests": 3,
+            "bytes": 179837
+          }
+        },
+        "idle": {
+          "seconds": 60,
+          "requests": 1,
+          "requestsPerMinute": 1,
+          "byRequest": {
+            "GET /api/metrics": 1
+          },
+          "blocked": 0
+        }
+      }
+    },
+    "large": {
+      "0.1.0": {
+        "launcherMs": {
+          "median": 94.70000004768372,
+          "min": 92.40000009536743,
+          "max": 100.90000009536743,
+          "all": [93, 101, 96, 97, 94, 95, 95, 93, 96, 95, 92]
+        },
+        "fcpMs": 124,
+        "dclMs": 16.399999976158142,
+        "loadMs": 16.399999976158142,
+        "lastScriptFetchedMs": 6.399999976158142,
+        "requests": 11,
+        "transferredBytes": 846269,
+        "bundleBytes": 590143,
+        "byKind": {
+          "Document": {
+            "requests": 1,
+            "bytes": 1362
+          },
+          "Stylesheet": {
+            "requests": 1,
+            "bytes": 53239
+          },
+          "Script": {
+            "requests": 2,
+            "bytes": 535542
+          },
+          "Fetch": {
+            "requests": 3,
+            "bytes": 77228
+          },
+          "Image": {
+            "requests": 1,
+            "bytes": 0
+          },
+          "Font": {
+            "requests": 3,
+            "bytes": 178880
+          }
+        },
+        "idle": {
+          "seconds": 60,
+          "requests": 8,
+          "requestsPerMinute": 8,
+          "byRequest": {
+            "GET /api/status": 4,
+            "GET /api/metrics": 4
+          },
+          "blocked": 0
+        }
+      },
+      "0.2.0-rc.1": {
+        "launcherMs": {
+          "median": 156,
+          "min": 154.10000002384186,
+          "max": 199.69999992847443,
+          "all": [200, 154, 154, 156, 156, 156, 155, 155, 157, 155, 158]
+        },
+        "fcpMs": 188,
+        "dclMs": 45.199999928474426,
+        "loadMs": 45.39999997615814,
+        "lastScriptFetchedMs": 33.300000071525574,
+        "requests": 15,
+        "transferredBytes": 544817,
+        "bundleBytes": 216321,
+        "byKind": {
+          "Document": {
+            "requests": 1,
+            "bytes": 1681
+          },
+          "Stylesheet": {
+            "requests": 1,
+            "bytes": 13573
+          },
+          "Script": {
+            "requests": 2,
+            "bytes": 201067
+          },
+          "Image": {
+            "requests": 1,
+            "bytes": 0
+          },
+          "Fetch": {
+            "requests": 7,
+            "bytes": 148641
+          },
+          "Font": {
+            "requests": 3,
+            "bytes": 179837
+          }
+        },
+        "idle": {
+          "seconds": 60,
+          "requests": 1,
+          "requestsPerMinute": 1,
+          "byRequest": {
+            "GET /api/metrics": 1
+          },
+          "blocked": 0
+        }
+      }
+    }
+  },
+  "search": {
+    "0.1.0": {
+      "rounds": 5,
+      "keysPerRound": 27,
+      "medianMs": 11.200000047683716,
+      "worstMs": 24.899999976158142,
+      "perRound": [
+        {
+          "medianMs": 10.600000023841858,
+          "worstMs": 20.700000047683716,
+          "optionsShownAtEnd": 9
+        },
+        {
+          "medianMs": 11.600000023841858,
+          "worstMs": 18.200000047683716,
+          "optionsShownAtEnd": 9
+        },
+        {
+          "medianMs": 10.900000095367432,
+          "worstMs": 24.899999976158142,
+          "optionsShownAtEnd": 9
+        },
+        {
+          "medianMs": 11.700000047683716,
+          "worstMs": 20.5,
+          "optionsShownAtEnd": 9
+        },
+        {
+          "medianMs": 10.5,
+          "worstMs": 20.799999952316284,
+          "optionsShownAtEnd": 9
+        }
+      ]
+    },
+    "0.2.0-rc.1": {
+      "rounds": 5,
+      "keysPerRound": 27,
+      "medianMs": 10.699999928474426,
+      "worstMs": 22,
+      "perRound": [
+        {
+          "medianMs": 10,
+          "worstMs": 20.200000047683716,
+          "optionsShownAtEnd": 10
+        },
+        {
+          "medianMs": 11.200000047683716,
+          "worstMs": 20.100000023841858,
+          "optionsShownAtEnd": 10
+        },
+        {
+          "medianMs": 10.100000023841858,
+          "worstMs": 21.59999990463257,
+          "optionsShownAtEnd": 10
+        },
+        {
+          "medianMs": 11.199999928474426,
+          "worstMs": 22,
+          "optionsShownAtEnd": 10
+        },
+        {
+          "medianMs": 10.699999928474426,
+          "worstMs": 19.100000023841858,
+          "optionsShownAtEnd": 10
+        }
+      ]
+    }
+  },
+  "served": {
+    "0.1.0": [
+      {
+        "what": "page",
+        "rawBytesOnDisk": 780,
+        "acceptEncoding": "identity",
+        "status": 200,
+        "contentEncoding": "none",
+        "bytesOnTheWire": 780
+      },
+      {
+        "what": "page",
+        "rawBytesOnDisk": 780,
+        "acceptEncoding": "gzip, deflate, br, zstd",
+        "status": 200,
+        "contentEncoding": "none",
+        "bytesOnTheWire": 780
+      },
+      {
+        "what": "largest script",
+        "rawBytesOnDisk": 533703,
+        "acceptEncoding": "identity",
+        "status": 200,
+        "contentEncoding": "none",
+        "bytesOnTheWire": 533703
+      },
+      {
+        "what": "largest script",
+        "rawBytesOnDisk": 533703,
+        "acceptEncoding": "gzip, deflate, br, zstd",
+        "status": 200,
+        "contentEncoding": "none",
+        "bytesOnTheWire": 533703
+      },
+      {
+        "what": "largest stylesheet",
+        "rawBytesOnDisk": 52628,
+        "acceptEncoding": "identity",
+        "status": 200,
+        "contentEncoding": "none",
+        "bytesOnTheWire": 52628
+      },
+      {
+        "what": "largest stylesheet",
+        "rawBytesOnDisk": 52628,
+        "acceptEncoding": "gzip, deflate, br, zstd",
+        "status": 200,
+        "contentEncoding": "none",
+        "bytesOnTheWire": 52628
+      }
+    ],
+    "0.1.0 server egress attempts": 0,
+    "0.2.0-rc.1": [
+      {
+        "what": "page",
+        "rawBytesOnDisk": 780,
+        "acceptEncoding": "identity",
+        "status": 200,
+        "contentEncoding": "none",
+        "bytesOnTheWire": 780
+      },
+      {
+        "what": "page",
+        "rawBytesOnDisk": 780,
+        "acceptEncoding": "gzip, deflate, br, zstd",
+        "status": 200,
+        "contentEncoding": "none",
+        "bytesOnTheWire": 780
+      },
+      {
+        "what": "largest script",
+        "rawBytesOnDisk": 771249,
+        "acceptEncoding": "identity",
+        "status": 200,
+        "contentEncoding": "none",
+        "bytesOnTheWire": 771249
+      },
+      {
+        "what": "largest script",
+        "rawBytesOnDisk": 771249,
+        "acceptEncoding": "gzip, deflate, br, zstd",
+        "status": 200,
+        "contentEncoding": "br",
+        "bytesOnTheWire": 198568
+      },
+      {
+        "what": "largest stylesheet",
+        "rawBytesOnDisk": 69400,
+        "acceptEncoding": "identity",
+        "status": 200,
+        "contentEncoding": "none",
+        "bytesOnTheWire": 69400
+      },
+      {
+        "what": "largest stylesheet",
+        "rawBytesOnDisk": 69400,
+        "acceptEncoding": "gzip, deflate, br, zstd",
+        "status": 200,
+        "contentEncoding": "br",
+        "bytesOnTheWire": 12621
+      }
+    ],
+    "0.2.0-rc.1 server egress attempts": 0
+  }
+}

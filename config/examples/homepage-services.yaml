@@ -1,0 +1,10 @@
+# The services.yaml format used by gethomepage.dev.
+- Media:
+    - Plex:
+        href: http://nas.home.example:32400/web
+        description: Films and shows
+        icon: plex.png
+- Infrastructure:
+    - Portainer:
+        href: https://portainer.home.example
+        description: Containers

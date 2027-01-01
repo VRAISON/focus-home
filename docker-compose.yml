@@ -1,0 +1,58 @@
+# FOCUS Home on a home network, over plain http. The simplest way to run it.
+#
+#   docker compose up -d --build
+#   docker exec focus-home focus-admin setup-token      # the one-time code the setup page asks for
+#   open http://<this machine>:8090
+#
+# For https behind a reverse proxy use deploy/compose.reverse-proxy.yml instead.
+# Every setting is described in .env.example. Copy it to .env to change something.
+services:
+  focus-home:
+    # Built from this folder. There is no published image yet.
+    build:
+      context: .
+      args:
+        # full | cleared | none: which brand logos the build holds. See docs/legal/ASSETS.md.
+        FOCUS_LOGO_PACK: ${FOCUS_LOGO_PACK:-cleared}
+    image: focus-home:local
+    container_name: focus-home
+    restart: unless-stopped
+    ports:
+      # Reachable from the home network. Do not forward this port from your router.
+      - "${FOCUS_PUBLISH:-8090}:8090"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Plain http: this lets you sign in without https. The risk: the password and the sign-in
+      # cookie cross your network unencrypted, so anyone who can listen on that network (a shared
+      # or guest Wi-Fi, a compromised device) can read them and use them. Use it only on a network
+      # you trust. With https in front (deploy/compose.reverse-proxy.yml) this line is not needed.
+      FOCUS_INSECURE_LOCAL: "1"
+    volumes:
+      # Everything FOCUS Home stores: database, uploaded pictures, layout file, pre-upgrade copies.
+      # Upgrading from 0.1.0? Keep the line you had ("./data:/data") so the same data is used.
+      - focus-data:/data
+    # The container can write to /data and /tmp only, runs as an ordinary user (uid 1000, set in
+    # the image), holds no Linux capabilities and cannot gain any.
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # A tiny init process in front of the server. Not required (the server handles the stop signal
+    # itself), but harmless. "docker stop" gives the server 20 seconds to finish.
+    init: true
+    stop_grace_period: 20s
+    healthcheck:
+      # Answers as long as the server can serve a request. It needs no sign-in and contacts nothing.
+      test: ["CMD", "node", "/app/healthcheck.mjs"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  focus-data:

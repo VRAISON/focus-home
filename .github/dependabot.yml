@@ -1,0 +1,50 @@
+# Weekly update proposals, grouped so that each week brings a few pull requests instead of dozens.
+# Each proposal runs the full CI; nothing is merged automatically.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # What ships in the image and the browser bundle: reviewed on its own.
+      shipped:
+        dependency-type: production
+        update-types: [minor, patch]
+      # Build and test tools.
+      tools:
+        dependency-type: development
+        update-types: [minor, patch]
+    # Major versions arrive one by one, ungrouped, because each needs a real look.
+
+  - package-ecosystem: docker
+    # The base image digest in Dockerfile (it appears three times; all are updated together).
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      base-image:
+        patterns: ["*"]
+
+  - package-ecosystem: docker-compose
+    # The pinned reverse proxy in deploy/compose.reverse-proxy.yml.
+    directory: /deploy
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      compose-images:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    # Keeps the pinned commits and the version comments beside them in step.
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]

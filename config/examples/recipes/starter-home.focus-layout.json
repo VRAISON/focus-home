@@ -1,0 +1,47 @@
+{
+  "format": "focus-home-share",
+  "version": 1,
+  "kind": "layout",
+  "name": "Starter home",
+  "description": "A small fictional home network to start from. It holds no addresses: add your own after importing.",
+  "style": { "theme": "graphite", "mode": "dark", "displayMode": "standard", "density": "comfortable" },
+  "groups": [
+    { "key": "network", "name": "Network", "icon": "lucide:network" },
+    { "key": "storage", "name": "Storage", "icon": "lucide:hard-drive" },
+    { "key": "media", "name": "Media", "icon": "lucide:clapperboard" }
+  ],
+  "apps": [
+    {
+      "name": "Router",
+      "group": "network",
+      "icon": "lucide:router",
+      "description": "Gateway and firewall",
+      "favorite": true,
+      "tags": ["wan", "wifi"]
+    },
+    {
+      "name": "Network DNS",
+      "group": "network",
+      "icon": "lucide:globe",
+      "description": "Local names and ad blocking",
+      "tags": ["dns"]
+    },
+    {
+      "name": "File Share",
+      "group": "storage",
+      "icon": "lucide:folder-tree",
+      "description": "Shared folders for the household",
+      "favorite": true
+    },
+    { "name": "Backup Box", "group": "storage", "icon": "lucide:hard-drive", "description": "Nightly copies" },
+    {
+      "name": "Media Player",
+      "group": "media",
+      "icon": "lucide:clapperboard",
+      "description": "Films and series",
+      "favorite": true,
+      "tags": ["video"]
+    },
+    { "name": "Photo Library", "group": "media", "icon": "lucide:palette", "description": "Photos and albums" }
+  ]
+}

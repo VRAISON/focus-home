@@ -1,0 +1,22 @@
+# Basic editor settings. Biome (biome.json) is the formatter for code; this file covers the rest.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+max_line_length = 120
+
+[*.md]
+# Two spaces at the end of a line mean a line break in Markdown.
+trim_trailing_whitespace = false
+max_line_length = 100
+
+[{Makefile,Caddyfile,Caddyfile.example}]
+indent_style = tab
+
+[*.sh]
+indent_size = 2

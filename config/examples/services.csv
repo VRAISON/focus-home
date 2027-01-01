@@ -1,0 +1,4 @@
+name,url,description,category,tags
+Home Assistant,http://ha.home.example:8123,Lights and sensors,Network & Infrastructure,automation;iot
+Jellyfin,http://nas.home.example:8096,Films and shows,Media & Creative,media
+Gitea,https://git.home.example,Source code,Development,git

@@ -1,0 +1,219 @@
+{
+  "about": "Allow-list for scripts/privacy-scan.mjs. Every entry needs a reason. 'domains', 'networks' and 'pathNames' name values that are made up or reserved for documentation. 'entries' allow one kind of finding in the files a path pattern matches; add 'fingerprints' to allow single values only. A value allowed in a source file is also allowed where a built file (dist/, mcp/dist/, /app/dist in an image) repeats it, so built files need entries only for values that come from bundled third-party packages. Keep real private values out of this file: it is public.",
+  "domains": [
+    {
+      "suffix": "example.com",
+      "reason": "Reserved for documentation (RFC 2606)."
+    },
+    {
+      "suffix": "example.org",
+      "reason": "Reserved for documentation (RFC 2606)."
+    },
+    {
+      "suffix": "example.net",
+      "reason": "Reserved for documentation (RFC 2606)."
+    },
+    {
+      "suffix": "example",
+      "reason": "Reserved top-level name (RFC 2606); the project's examples use *.home.example."
+    },
+    {
+      "suffix": "test",
+      "reason": "Reserved top-level name for testing (RFC 2606)."
+    },
+    {
+      "suffix": "invalid",
+      "reason": "Reserved top-level name (RFC 2606)."
+    },
+    {
+      "suffix": "localhost",
+      "reason": "The machine itself."
+    },
+    {
+      "suffix": "users.noreply.github.com",
+      "reason": "GitHub's no-reply addresses; they reveal no mailbox."
+    }
+  ],
+  "networks": [
+    {
+      "cidr": "192.0.2.0/24",
+      "reason": "Reserved for documentation (RFC 5737, TEST-NET-1)."
+    },
+    {
+      "cidr": "198.51.100.0/24",
+      "reason": "Reserved for documentation (RFC 5737, TEST-NET-2)."
+    },
+    {
+      "cidr": "203.0.113.0/24",
+      "reason": "Reserved for documentation (RFC 5737, TEST-NET-3)."
+    },
+    {
+      "cidr": "192.168.0.0/16",
+      "reason": "The usual factory-default home range; the project's rule is that examples and fixtures use it."
+    },
+    {
+      "cidr": "169.254.169.254/32",
+      "reason": "The well-known cloud metadata address. The outbound rules name it in order to refuse it."
+    },
+    {
+      "cidr": "172.18.0.0/16",
+      "reason": "The range Docker commonly gives a user-defined bridge network. It is the worked example for FOCUS_TRUSTED_PROXIES in the settings text, the documentation and the test of that setting."
+    }
+  ],
+  "pathNames": [
+    {
+      "name": "node",
+      "reason": "The unprivileged user in the official Node container image (/home/node)."
+    },
+    {
+      "name": "user",
+      "reason": "Placeholder."
+    },
+    {
+      "name": "username",
+      "reason": "Placeholder."
+    },
+    {
+      "name": "you",
+      "reason": "Placeholder."
+    },
+    {
+      "name": "me",
+      "reason": "Placeholder."
+    },
+    {
+      "name": "example",
+      "reason": "Placeholder."
+    },
+    {
+      "name": "runner",
+      "reason": "The user on hosted CI machines."
+    },
+    {
+      "name": "focus",
+      "reason": "The application's own account or folder name in examples."
+    },
+    {
+      "name": "default",
+      "reason": "Part of the API route /api/profiles/home/default, where 'home' is the id of a layout, not a home directory."
+    }
+  ],
+  "entries": [
+    {
+      "path": "THIRD-PARTY-NOTICES.md",
+      "kind": ["email", "private-domain", "high-entropy", "local-path"],
+      "reason": "Copyright notices and licence texts of third-party packages, copied unchanged as those licences require. They contain the authors' published contact addresses."
+    },
+    {
+      "path": "dist/server/*.js",
+      "kind": ["email"],
+      "fingerprints": ["690f4c6c", "a31f2cfa", "439caf3a"],
+      "reason": "Contact addresses in the licence comments of third-party packages bundled into the server and its command-line tool. Allowed value by value, so any other address in a bundle is still reported."
+    },
+    {
+      "path": "dist/server/*.js",
+      "kind": ["private-ip"],
+      "fingerprints": ["f5047344", "b0d56c1d", "f50dcb37"],
+      "reason": "Example addresses in the documentation comments of the bundled third-party package ip-address. Allowed value by value; values that come from the project's own source files are covered by the rule for their source file instead."
+    },
+    {
+      "path": "server/outbound/policy.ts",
+      "kind": ["private-ip", "private-domain"],
+      "reason": "The outbound rules name the well-known cloud metadata addresses and host names in order to refuse them. They are public facts about cloud providers, not addresses of any installation."
+    },
+    {
+      "path": "server/outbound/client.ts",
+      "kind": ["certificate"],
+      "reason": "The PEM marker inside the pattern that finds certificates in a file of private authorities. No certificate is in the file."
+    },
+    {
+      "path": "tests/outbound-policy.test.ts",
+      "kind": ["private-ip", "private-domain", "url-credentials"],
+      "reason": "Tests of the outbound rules. They must name private, carrier-grade NAT, link-local and cloud metadata addresses and host names to prove each is classified and refused correctly, a deliberately malformed host name, and made-up credentials (owner:hunter2) to prove they are refused and redacted."
+    },
+    {
+      "path": "tests/outbound-client.test.ts",
+      "kind": ["private-ip", "url-credentials", "certificate"],
+      "reason": "Tests of the outbound client: a link-local address that must be refused, made-up credentials (owner:hunter2) that must be refused and kept out of error text, and a block with PEM markers that is deliberately not a certificate."
+    },
+    {
+      "path": "tests/outbound-websocket.test.ts",
+      "kind": ["url-credentials"],
+      "reason": "Made-up sign-in details (sam, owner or admin with the password hunter2) on a *.home.example or loopback address. The tests prove that an address with credentials is refused or that the credentials are removed."
+    },
+    {
+      "path": "tests/outbound.fixtures.ts",
+      "kind": ["certificate"],
+      "reason": "PEM markers wrapped around a throwaway self-signed certificate that the test generates each run. No certificate is stored in the file."
+    },
+    {
+      "path": "tests/shared.test.ts",
+      "kind": ["private-ip"],
+      "reason": "The test of range matching in FOCUS_ALLOWED_HOSTS uses a made-up range inside the private 10/8 block, with addresses inside and outside it."
+    },
+    {
+      "path": "tests/import-links.test.ts",
+      "kind": ["url-credentials"],
+      "reason": "Made-up sign-in details (sam, owner or admin with the password hunter2) on a *.home.example or loopback address. The tests prove that an address with credentials is refused or that the credentials are removed."
+    },
+    {
+      "path": "tests/monitoring-outbound.test.ts",
+      "kind": ["url-credentials"],
+      "reason": "Made-up sign-in details (sam, owner or admin with the password hunter2) on a *.home.example or loopback address. The tests prove that an address with credentials is refused or that the credentials are removed."
+    },
+    {
+      "path": "tests/recipes.test.ts",
+      "kind": ["url-credentials"],
+      "reason": "Made-up sign-in details (sam, owner or admin with the password hunter2) on a *.home.example or loopback address. The tests prove that an address with credentials is refused or that the credentials are removed."
+    },
+    {
+      "path": "tests/assistant-helpers.ts",
+      "kind": ["url-credentials"],
+      "reason": "Made-up sign-in details (sam, owner or admin with the password hunter2) on a *.home.example or loopback address. The tests prove that an address with credentials is refused or that the credentials are removed."
+    },
+    {
+      "path": "tests/integrations-smoke.test.ts",
+      "kind": ["url-credentials"],
+      "reason": "Made-up sign-in details (sam, owner or admin with the password hunter2) on a *.home.example or loopback address. The tests prove that an address with credentials is refused or that the credentials are removed."
+    },
+    {
+      "path": "tests/auth-secrets.test.ts",
+      "kind": ["high-entropy"],
+      "fingerprints": ["5850df9c"],
+      "reason": "A made-up integration secret (it says \"synthetic\" in its text) used to prove that secrets are encrypted at rest."
+    },
+    {
+      "path": "tests/mcp/transcript.real-server.example.json",
+      "kind": ["high-entropy"],
+      "fingerprints": ["ebdfd9da", "9197914e"],
+      "reason": "Two paging cursors in a transcript recorded against a throwaway server on a temporary data folder. A cursor is an opaque position in a list, not a credential, and that server no longer exists."
+    },
+    {
+      "path": "tests/shared.test.ts",
+      "kind": ["private-domain"],
+      "fingerprints": ["630bfa8f", "ecb274e5"],
+      "reason": "One made-up host name on the .lan suffix. The importer reads a bare name on a home-network suffix as http and any other as https, and the test has to show the first case."
+    },
+    {
+      "path": "tests/fixtures/v0.1.0/focus-home.db*",
+      "kind": ["database-file"],
+      "reason": "The data directory the real 0.1.0 server wrote from made-up input (tests/fixtures/v0.1.0/generate.mjs rebuilds it). The upgrade tests start from it. Its addresses are *.home.example and 192.0.2.x, its password and integration key are test values."
+    },
+    {
+      "path": "e2e/tests/editing-application.spec.ts",
+      "kind": ["url-credentials"],
+      "reason": "A browser test types a link with a made-up user name and password into the form to prove that such a link is refused. The value is the test's input and never a real sign-in."
+    },
+    {
+      "path": "e2e/tests/editing-application.spec.ts",
+      "kind": ["private-domain"],
+      "fingerprints": ["05ed9bb0"],
+      "reason": "The same test types a host name with a space in the middle to prove that it is refused. The scanner reads the broken half as a bare home name; the whole value is made up."
+    },
+    {
+      "path": "e2e/tests/import-support.ts",
+      "kind": ["url-credentials"],
+      "reason": "A browser test imports a list that holds one link with a made-up user name and password, to prove that the import flags and withholds such a link. The value is test input, never a real sign-in."
+    }
+  ]
+}

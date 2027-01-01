@@ -1,0 +1,55 @@
+name: Feature request
+description: An idea for something FOCUS Home does not do yet.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        FOCUS Home is a launcher with a quiet status view for one household. It is not meant to become a
+        monitoring system, a hosted service or a control panel. Ideas that fit that are the most likely to happen.
+
+        Please do not paste real host names, addresses or secrets. Use placeholders such as `nas.home.example`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation, not the solution. What is hard or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: How you imagine it working, as seen by the person using it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do instead today?
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Launcher and layouts
+        - Health checks and history
+        - An integration (say which system and version below)
+        - Household access
+        - Assistant access (focus-mcp)
+        - Installing, upgrading, backup
+        - Documentation
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: integration
+    attributes:
+      label: For an integration
+      description: |
+        The product and its exact version, a link to the vendor's published documentation of the interface,
+        and whether you could run a read-only test against your own device.
+    validations:
+      required: false

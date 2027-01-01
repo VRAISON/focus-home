@@ -1,0 +1,5 @@
+# One address per line. "Name, address" and "Name | address" also work.
+TrueNAS, https://nas.home.example
+Plex | http://nas.home.example:32400/web
+https://grafana.home.example
+192.168.1.20:9000

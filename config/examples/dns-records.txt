@@ -1,0 +1,5 @@
+; Records you export yourself. Only names that look like web services become entries,
+; and each one is shown for review before anything is added.
+nas.home.example.      300  IN  A      192.168.1.10
+grafana.home.example.  300  IN  CNAME  nas.home.example.
+plex.home.example.     300  IN  A      192.168.1.10

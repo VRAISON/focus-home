@@ -1,0 +1,25 @@
+# Files that stay in the private repository and are left out of the public source export
+# (scripts/export-public.mjs). One pattern per line, written like .gitignore patterns.
+# The folder .release/ is always left out, whatever this file says.
+# The brand logo pack (assets/logo-pack) is handled by the export's --logos option, not here.
+
+# Private working notes and plans
+.release/
+
+# Editor, assistant and machine settings
+.claude/
+.cursor/
+.vscode/
+.idea/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+*.local.*
+
+# Review captures of the interface (screenshots and page dumps of the prior version). They were made
+# with the full logo pack, so they show logos a public build may leave out. Public screenshots are
+# chosen by hand into docs/.
+e2e/audit/
+
+# Screenshots of the prior version, made with the full logo pack (same reason as above).
+e2e/screenshots/before/

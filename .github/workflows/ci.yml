@@ -1,0 +1,255 @@
+# Checks every change. Nothing here can publish anything: no job has write access, no job logs in
+# to a registry, and images are built without being pushed.
+#
+# Third-party actions are pinned to a full commit; the version is in the comment beside it and
+# Dependabot keeps both up to date (.github/dependabot.yml).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# No permissions unless a job asks for them. Pull requests from forks get a read-only token and no
+# secrets ("pull_request", never "pull_request_target").
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "24"
+  # Browser tests and the no-egress guard expect nothing from the outside world.
+  CI: "true"
+
+jobs:
+  lint:
+    name: Format and lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm run lint
+      - name: Every setting is in .env.example
+        run: node scripts/release/check-env-example.mjs
+
+  types:
+    name: Type check (app, MCP bridge, browser tests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npx tsc --noEmit -p mcp/tsconfig.json
+      - run: npm run typecheck:e2e
+
+  unit:
+    name: Unit tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # 24 is the version the image runs (LTS). 26 is the current release line.
+        node: ["24", "26"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # Some tests start the built server and the built MCP bridge (migrations, backup and
+      # restore, and the MCP client over standard input and output are all in here).
+      - run: npm run build
+      - run: npm test
+
+  build:
+    name: Build, notices and privacy scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Generated files are up to date (logo list, asset inventory, third-party notices)
+        run: npm run legal:check
+      - name: Privacy scan of the source and the built output
+        # The maintainer's private deny-list is not in the repository, so that one check does not
+        # run here (the scan says so). Everything else does.
+        run: npm run privacy
+
+  browser:
+    name: Browser tests (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      # Four window sizes per engine: mobile, tablet, desktop, ultrawide.
+      - run: npx playwright test --project="${{ matrix.engine }}-*"
+      - name: Keep traces, screenshots and the report when a test failed
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-tests-${{ matrix.engine }}
+          path: |
+            e2e/.results/
+            e2e/.report/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  image:
+    name: Image (${{ matrix.platform }})
+    # Each processor is built and tested on a runner of that kind: no emulation.
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux/amd64
+            runner: ubuntu-24.04
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The upgrade test builds 0.1.0 from its tag when the repository has one.
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build (not pushed), install, back up, restore, stop, upgrade from 0.1.0, scan
+        run: scripts/release/smoke-image.sh --platform "${{ matrix.platform }}" --log "smoke-image.log"
+      - name: The two Compose examples
+        if: matrix.platform == 'linux/amd64'
+        run: scripts/release/smoke-compose.sh --log "smoke-compose.log"
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-smoke-${{ matrix.runner }}
+          path: smoke-*.log
+          retention-days: 14
+          if-no-files-found: ignore
+
+  audit:
+    name: Known vulnerabilities in shipped dependencies (report only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # Only what ships (no build or test tools). Threshold: "high". This job never fails the run:
+      # a new advisory against an unchanged dependency must not block an unrelated change. It
+      # leaves a warning on the run instead. The release workflow runs the same command and does
+      # stop on a high or critical finding; moderate and low are reviewed at each release.
+      - name: npm audit --omit=dev
+        run: |
+          if npm audit --omit=dev --audit-level=high; then
+            echo "No high or critical advisory against shipped dependencies."
+          else
+            echo "::warning title=npm audit::A high or critical advisory affects a shipped dependency. See this job's log."
+          fi
+
+  dependency-review:
+    name: Review of dependency changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          # Build and test tools are reviewed too, but only shipped dependencies block.
+          fail-on-scopes: runtime
+
+  sign-off:
+    name: Every commit is signed off
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Look for a Signed-off-by line in each commit of the pull request
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            if ! git log -1 --format=%B "$c" | grep -qi '^Signed-off-by: .\+ <.\+@.\+>$'; then
+              echo "::error::Commit $c has no Signed-off-by line. Add it with: git commit --amend -s"
+              missing=$((missing + 1))
+            fi
+          done
+          [ "$missing" -eq 0 ]

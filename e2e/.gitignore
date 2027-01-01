@@ -1,0 +1,6 @@
+# Test output: traces, failure screenshots, reports, audit data. Never committed.
+.results/
+.report/
+.audit/
+.tmp/
+# "After" screenshots are produced by the release run; the "before" set is kept on purpose.

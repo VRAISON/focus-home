@@ -1,0 +1,73 @@
+{
+  "about": "Hand-kept notes used by scripts/gen-icons.mjs when it reviews the logo pack. 'brands' maps a full-colour logo to the brand names to look up in the simple-icons data (current entries and removed brands). An empty list means: no matching brand record upstream. 'overrides' lets the maintainer set a review status by hand; every entry needs a reason.",
+  "brands": {
+    "adguard-home": ["AdGuard"],
+    "amazon": ["Amazon"],
+    "amazon-prime": ["Amazon Prime"],
+    "apple-tv-plus": ["Apple TV"],
+    "argo-cd": ["Argo"],
+    "aws": ["Amazon Web Services"],
+    "beszel": [],
+    "cert-manager": [],
+    "chatgpt": ["OpenAI"],
+    "claude-ai": ["Claude"],
+    "cloudbeaver": [],
+    "cloudflare-zero-trust": ["Cloudflare"],
+    "code": ["Visual Studio Code", "Microsoft"],
+    "comfyui": [],
+    "crowdsec": [],
+    "debian-linux": ["Debian"],
+    "disney-plus": ["Disney+"],
+    "dozzle": [],
+    "filebrowser": [],
+    "files": [],
+    "glances": [],
+    "handbrake": [],
+    "heimdall": [],
+    "hulu": ["Hulu"],
+    "invoke-ai": [],
+    "kasm": [],
+    "kopia": [],
+    "librenms": [],
+    "lidarr": [],
+    "microsoft-365": ["Microsoft 365", "Microsoft"],
+    "microsoft-teams": ["Microsoft Teams", "Microsoft"],
+    "music-assistant": [],
+    "navidrome": [],
+    "open-webui": [],
+    "overseerr": [],
+    "pgadmin": [],
+    "photoprism": [],
+    "postgres": ["PostgreSQL"],
+    "s3": ["Amazon S3"],
+    "scrutiny": [],
+    "step-ca": [],
+    "tautulli": [],
+    "tdarr": [],
+    "truenas-core": ["TrueNAS"],
+    "truenas-scale": ["TrueNAS"],
+    "ubuntu-linux": ["Ubuntu"],
+    "unifi": ["Ubiquiti"],
+    "unifi-drive": ["Ubiquiti"],
+    "visual-studio-code": ["Visual Studio Code", "Microsoft"],
+    "vscode": ["Visual Studio Code", "Microsoft"],
+    "wazuh": [],
+    "windows-11": ["Windows 11", "Windows", "Microsoft"],
+    "woodpecker-ci": [],
+    "zabbix": []
+  },
+  "overrides": {
+    "di:disney-plus": {
+      "status": "unresolved",
+      "reason": "commercial brand with no upstream brand record; its owner's terms have not been read"
+    },
+    "di:kasm": {
+      "status": "unresolved",
+      "reason": "commercial brand with no upstream brand record; its owner's terms have not been read"
+    },
+    "di:files": {
+      "status": "unresolved",
+      "reason": "it is not established which product this artwork belongs to"
+    }
+  }
+}
