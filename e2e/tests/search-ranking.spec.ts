@@ -123,7 +123,15 @@ test.describe('nothing leaves by itself', () => {
     await app.openDashboard(page)
     const before = page.url()
     const requests: string[] = []
-    page.on('request', (r) => requests.push(`${r.method()} ${r.url()}`))
+    // A piece of the application's own font, fetched from the application itself when a character
+    // is drawn for the first time (the curly quotes in the message), is not a request that leaves.
+    const ownFont = (url: string) => {
+      const u = new URL(url)
+      return u.origin === new URL(before).origin && /^\/assets\/[\w.-]+\.woff2$/.test(u.pathname)
+    }
+    page.on('request', (r) => {
+      if (!ownFont(r.url())) requests.push(`${r.method()} ${r.url()}`)
+    })
     const opened: string[] = []
     page.context().on('page', (p) => opened.push(p.url()))
 
