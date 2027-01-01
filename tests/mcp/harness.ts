@@ -252,6 +252,9 @@ export async function startHangServer(port: number): Promise<HangServer> {
     state.opened += 1
     sockets.add(socket)
     socket.on('error', () => {})
+    // Read and discard what arrives. A socket that never reads does not notice that the other end
+    // has closed (on Linux it never does), and "closed" would then depend on the platform.
+    socket.resume()
     socket.on('close', () => {
       state.closed += 1
       sockets.delete(socket)

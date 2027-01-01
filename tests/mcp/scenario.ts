@@ -547,10 +547,12 @@ export function defineBridgeScenario(
           () => 'answered',
           () => 'cancelled',
         )
-        await waitFor(() => hang.opened === opened + 1)
+        await waitFor(() => hang.opened > opened)
         abort.abort()
         expect(await outcome).toBe('cancelled')
-        await waitFor(() => hang.closed === closed + 1, 3000)
+        // Nothing to the backend stays open. The count is not compared with an exact number: some
+        // Node versions open and close a second connection after a cancelled request.
+        await waitFor(() => hang.closed > closed && hang.closed === hang.opened, 3000)
         expect(s.transcript.some((e) => (e.message as any).method === 'notifications/cancelled')).toBe(true)
         // The bridge is still alive and answers the next request.
         expect((await s.client.listTools()).tools).toHaveLength(7)

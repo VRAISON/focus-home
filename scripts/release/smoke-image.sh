@@ -278,7 +278,9 @@ expect "uploaded pictures are stored readable by their owner only" \
 step "5. Backup to a folder on this machine"
 if docker exec "$C_MAIN" focus-admin backup /backup/focus-backup.tar.gz; then ok "focus-admin backup wrote the archive while the server was running"; else bad "focus-admin backup"; fi
 expect "the archive is on the host and is not empty" test -s "$WORK/backup/focus-backup.tar.gz"
-tar -tzf "$WORK/backup/focus-backup.tar.gz" >"$WORK/backup.list" 2>/dev/null || true
+# The archive belongs to the container's user and is readable by that user only. On a Linux host the
+# person running this script is usually someone else, so it is read through the container.
+docker exec "$C_MAIN" cat /backup/focus-backup.tar.gz 2>/dev/null | tar -tzf - >"$WORK/backup.list" 2>/dev/null || true
 echo "  in the archive: $(tr '\n' ' ' <"$WORK/backup.list" | sed -E 's/icons\/[0-9a-f]{8}[0-9a-f]*/icons\/…/g')"
 expect "it holds the database, the pictures, the owner marker and a manifest" \
   sh -c "grep -qx focus-home.db '$WORK/backup.list' && grep -q '^icons/' '$WORK/backup.list' && grep -qx claimed '$WORK/backup.list' && grep -qx manifest.json '$WORK/backup.list'"
