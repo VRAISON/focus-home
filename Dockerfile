@@ -20,7 +20,7 @@
 
 # ---- build: the web interface and the three bundles. Plain JavaScript comes out, the same for every
 # processor, so this stage runs on the machine doing the build even when the image is for another one.
-FROM --platform=$BUILDPLATFORM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS build
+FROM --platform=$BUILDPLATFORM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm,sharing=locked npm ci --no-audit --no-fund
@@ -34,7 +34,7 @@ RUN FOCUS_LOGO_PACK="$FOCUS_LOGO_PACK" npm run build \
 
 # ---- modules: the one package the bundles load from disk (sharp) with its prebuilt library, for the
 # processor the image is for. Installed from the lock file, then checked by drawing a real picture.
-FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS modules
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS modules
 WORKDIR /deps
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm,sharing=locked npm ci --omit=dev --ignore-scripts --no-audit --no-fund
@@ -44,7 +44,7 @@ RUN node runtime-modules.mjs /deps /runtime sharp \
  && node -e "require('sharp')({create:{width:8,height:8,channels:3,background:'#123'}}).png().toBuffer().then(b=>{if(b.length<50)throw new Error('no picture');console.log('sharp works on',process.arch,'libvips',require('sharp').versions.vips)})"
 
 # ---- rootfs: the base image without the package managers, plus the application.
-FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS rootfs
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS rootfs
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
       /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-* /usr/local/include /usr/local/share/doc \
       /usr/local/share/man /usr/local/CHANGELOG.md /usr/local/README.md /root/.npm /tmp/* \
